@@ -1,0 +1,27 @@
+schemaVersion: "1.0"
+name: /runtime
+purpose: Generate the runtime validation checklist for the current project.
+scope: project-root
+arguments: []
+examples:
+  - command: /runtime
+    description: Prepare the runtime verification checklist for the current project.
+prerequisites:
+  - Run this from a Bloxkit project root.
+manualSteps:
+  - Open the built .rbxl in Studio.
+  - Follow the generated runtime checklist with MCP connected.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: project-workspace
+  target: runtime
+docs:
+  summary: Prepare the runtime checklist and build artifacts for Studio validation.
+  whatItDoes:
+    - Runs doctor checks.
+    - Builds the project.
+    - Writes the runtime validation report.

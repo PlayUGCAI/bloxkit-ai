@@ -1,0 +1,26 @@
+schemaVersion: "1.0"
+name: /fix-myself
+purpose: Diagnose and repair common Bloxkit setup problems across macOS, Linux, and Windows.
+scope: any
+arguments:
+  - name: --dry-run
+    description: Report the checks and repairs that would run without changing files.
+examples:
+  - command: /fix-myself --dry-run
+    description: Check the current repo or project and print the repair plan.
+prerequisites:
+  - Run this from the bloxkit-ai repo root or a generated Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: repo-script
+  target: fix-myself.mjs
+docs:
+  summary: Diagnose toolchain, install, and generated-project issues, then run safe repairs.
+  whatItDoes:
+    - Verifies Node, npm, Rokit, Rojo, StyLua, Wally, Selene, and Lune.
+    - Runs safe install and validation steps for the current repo or project.
+    - Prints any remaining manual Studio, Rojo, or MCP steps.

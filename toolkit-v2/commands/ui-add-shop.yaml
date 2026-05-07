@@ -1,0 +1,26 @@
+schemaVersion: "1.0"
+name: /ui-add-shop
+purpose: Add the built-in RobloxUI shop prefab to the current project and generate a preview.
+scope: project-root
+arguments:
+  - name: --theme simulator
+    description: Optional theme profile. Supported profiles are simulator, tycoon, rpg, fighting, obby, and horror.
+  - name: --prompt "premium pet shop"
+    description: Optional prompt to refine the prefab copy while staying inside the allowlisted recipe.
+examples:
+  - command: /ui-add-shop
+    description: Add the default shop prefab.
+  - command: /ui-add-shop --theme tycoon --prompt "cash multipliers and rebirth packs"
+    description: Add a tycoon-flavored shop variant.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: ui-cli
+  target: add-shop
+docs:
+  summary: Add the built-in RobloxUI shop prefab and immediately generate preview artifacts.

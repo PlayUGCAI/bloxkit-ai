@@ -1,0 +1,23 @@
+id: "hub"
+name: "Toy Factory Hub"
+role: "hub"
+startPlace: true
+travelLabel: "Factory Hub"
+publishedTravelEnabled: false
+localTravelEnabled: true
+arrivalContextDefaults:
+  source: "echohunt_hub"
+tags:
+  - "hub"
+  - "lobby"
+serverSystems:
+  - place_management
+  - player_lifecycle
+  - teleportation
+  - zones
+clientSystems:
+  - ui
+  - input
+  - audio
+teleportTargets:
+  - "factory_day1"

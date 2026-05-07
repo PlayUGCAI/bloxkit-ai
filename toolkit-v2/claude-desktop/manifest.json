@@ -1,0 +1,253 @@
+{
+  "manifest_version": "0.3",
+  "name": "bloxkit-agent-workflows",
+  "display_name": "Bloxkit Agent Workflows",
+  "version": "1.0.0",
+  "description": "Bloxkit slash-command prompts for Claude Desktop.",
+  "author": {
+    "name": "Bloxkit AI"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/bloxkit-ai.git"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "server.mjs"
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "name": "adopt-project",
+      "description": "Add a safe Bloxkit sidecar to an existing Rojo project without replacing the project layout.",
+      "arguments": [
+        "[\"Project Name\"]",
+        "[--repo-root ../existing-game]",
+        "[--slug adopted-project]"
+      ],
+      "text": "Run /adopt-project through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "build",
+      "description": "Rebuild the current project from specs and produce the latest .rbxl.",
+      "arguments": [],
+      "text": "Run /build through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "doctor",
+      "description": "Audit the current project and write the doctor report.",
+      "arguments": [],
+      "text": "Run /doctor through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "fix-myself",
+      "description": "Diagnose toolchain, install, and generated-project issues, then run safe repairs.",
+      "arguments": [
+        "[--dry-run]"
+      ],
+      "text": "Run /fix-myself through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "new-feature",
+      "description": "Create a new feature spec and any starter UI scaffolds needed for it.",
+      "arguments": [
+        "\"Feature Name\"",
+        "[--systems ui,inventory]",
+        "[--summary \"One line summary\"]"
+      ],
+      "text": "Run /new-feature through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "new-game",
+      "description": "Create a standalone game repo and complete the full onboarding flow in one command.",
+      "arguments": [
+        "\"My First Game\"",
+        "[--slug my-first-game]",
+        "[--output-root ../studio-games]",
+        "[--template starter]",
+        "[--skip-git-init]"
+      ],
+      "text": "Run /new-game through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "setup-new-game",
+      "description": "Create a standalone game repo and complete the full onboarding flow in one command.",
+      "arguments": [
+        "\"My First Game\"",
+        "[--slug my-first-game]",
+        "[--output-root ../studio-games]",
+        "[--template starter]",
+        "[--skip-git-init]"
+      ],
+      "text": "Run /setup-new-game through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "new-place",
+      "description": "Add a new place spec and wire it into the project manifest.",
+      "arguments": [
+        "\"Day 2 Factory\"",
+        "[--role gameplay]",
+        "[--teleport-targets hub]"
+      ],
+      "text": "Run /new-place through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "add-place",
+      "description": "Add a new place spec and wire it into the project manifest.",
+      "arguments": [
+        "\"Day 2 Factory\"",
+        "[--role gameplay]",
+        "[--teleport-targets hub]"
+      ],
+      "text": "Run /add-place through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "persistence-proof",
+      "description": "Prepare the persistence validation reports and build artifacts.",
+      "arguments": [],
+      "text": "Run /persistence-proof through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "runtime",
+      "description": "Prepare the runtime checklist and build artifacts for Studio validation.",
+      "arguments": [],
+      "text": "Run /runtime through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "serve",
+      "description": "Start live sync so Studio picks up generated and override changes.",
+      "arguments": [],
+      "text": "Run /serve through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "setup",
+      "description": "Rebuild and validate the current project so it is ready for Studio.",
+      "arguments": [],
+      "text": "Run /setup through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "test",
+      "description": "Validate the current project and build a fresh place file.",
+      "arguments": [],
+      "text": "Run /test through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "run-tests",
+      "description": "Validate the current project and build a fresh place file.",
+      "arguments": [],
+      "text": "Run /run-tests through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "travel-proof",
+      "description": "Prepare the multi-place travel validation reports and build artifacts.",
+      "arguments": [],
+      "text": "Run /travel-proof through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "ui-add-daily-rewards",
+      "description": "Add the built-in RobloxUI daily rewards prefab and immediately generate preview artifacts.",
+      "arguments": [
+        "[--theme simulator]"
+      ],
+      "text": "Run /ui-add-daily-rewards through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "ui-add-hud",
+      "description": "Add the built-in RobloxUI HUD prefab and immediately generate preview artifacts.",
+      "arguments": [
+        "[--theme simulator]"
+      ],
+      "text": "Run /ui-add-hud through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "ui-add-inventory",
+      "description": "Add the built-in RobloxUI inventory prefab and immediately generate preview artifacts.",
+      "arguments": [
+        "[--theme simulator]",
+        "[--prompt \"weapon loadout with rarity tags\"]"
+      ],
+      "text": "Run /ui-add-inventory through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "ui-add-leaderboard",
+      "description": "Add the built-in RobloxUI leaderboard prefab and immediately generate preview artifacts.",
+      "arguments": [
+        "[--theme simulator]",
+        "[--prompt \"top players by kills\"]"
+      ],
+      "text": "Run /ui-add-leaderboard through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "ui-add-popup",
+      "description": "Add the built-in RobloxUI popup prefab and immediately generate preview artifacts.",
+      "arguments": [
+        "[--theme simulator]",
+        "[--prompt \"confirm purchase\"]"
+      ],
+      "text": "Run /ui-add-popup through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "ui-add-quest-log",
+      "description": "Add the built-in RobloxUI quest log prefab and immediately generate preview artifacts.",
+      "arguments": [
+        "[--theme simulator]"
+      ],
+      "text": "Run /ui-add-quest-log through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "ui-add-settings",
+      "description": "Add the built-in RobloxUI settings prefab and immediately generate preview artifacts.",
+      "arguments": [
+        "[--theme simulator]"
+      ],
+      "text": "Run /ui-add-settings through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "ui-add-shop",
+      "description": "Add the built-in RobloxUI shop prefab and immediately generate preview artifacts.",
+      "arguments": [
+        "[--theme simulator]",
+        "[--prompt \"premium pet shop\"]"
+      ],
+      "text": "Run /ui-add-shop through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "ui-add-upgrade-menu",
+      "description": "Add the built-in RobloxUI upgrade menu prefab and immediately generate preview artifacts.",
+      "arguments": [
+        "[--theme simulator]"
+      ],
+      "text": "Run /ui-add-upgrade-menu through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "ui-preview",
+      "description": "Render a fast static preview artifact for the current RobloxUI screen.",
+      "arguments": [
+        "[Screen.Shop]"
+      ],
+      "text": "Run /ui-preview through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "ui",
+      "description": "Validate and rebuild canonical Roblox UI specs from supported prefab workflows.",
+      "arguments": [
+        "[validate]",
+        "[build]"
+      ],
+      "text": "Run /ui through the shared Bloxkit workflow runner."
+    },
+    {
+      "name": "upgrade-project",
+      "description": "Refresh a game repo to a newer Bloxkit snapshot and write upgrade reports before gameplay validation.",
+      "arguments": [
+        "[--source-repo ../bloxkit-ai]"
+      ],
+      "text": "Run /upgrade-project through the shared Bloxkit workflow runner."
+    }
+  ]
+}

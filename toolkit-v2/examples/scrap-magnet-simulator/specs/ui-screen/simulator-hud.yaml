@@ -1,0 +1,81 @@
+version: "1.1"
+id: "scrap_simulator_hud"
+featureId: "simulator_ui"
+name: "ScrapSimulatorHUD"
+source: "prefab"
+themeRef: "default_dark"
+autoRender: true
+safeArea: true
+responsiveProfile: "gamepad_desktop_mobile"
+stateRemote: "ScrapHudStateChanged"
+initialState:
+  cashText: "Cash: 0"
+  batteriesText: "Batteries: 0"
+  inventoryText: "Inventory: 0 / 25"
+  zoneText: "Zone: Starter Yard"
+  rebirthText: "Rebirths: 0"
+  objectiveText: "Pulse your magnet to collect scrap."
+  tasksText: "Tasks: Collect 50 scrap"
+  dailyText: "Daily: Claim available"
+  botsText: "Bots: 0 equipped"
+  persistenceText: ""
+layout:
+  x: 20
+  y: 20
+  width: 420
+  height: 320
+  padding: 14
+  spacing: 8
+components:
+  - id: "simulator_panel"
+    kind: "Panel"
+    title: "Scrap Magnet Simulator"
+    layout:
+      flow: "vertical"
+      spacing: 8
+      padding: 12
+    children:
+      - "cash_text"
+      - "batteries_text"
+      - "inventory_text"
+      - "zone_text"
+      - "rebirth_text"
+      - "objective_text"
+      - "tasks_text"
+      - "daily_text"
+      - "bots_text"
+      - "persistence_text"
+  - id: "cash_text"
+    kind: "Text"
+    bind: "cashText"
+  - id: "batteries_text"
+    kind: "Text"
+    bind: "batteriesText"
+  - id: "inventory_text"
+    kind: "Text"
+    bind: "inventoryText"
+  - id: "zone_text"
+    kind: "SectionHeader"
+    bind: "zoneText"
+  - id: "rebirth_text"
+    kind: "Text"
+    bind: "rebirthText"
+  - id: "objective_text"
+    kind: "Text"
+    bind: "objectiveText"
+    height: 42
+  - id: "tasks_text"
+    kind: "List"
+    bind: "tasksText"
+    emptyText: "Tasks unavailable"
+    height: 72
+  - id: "daily_text"
+    kind: "Badge"
+    bind: "dailyText"
+  - id: "bots_text"
+    kind: "Text"
+    bind: "botsText"
+  - id: "persistence_text"
+    kind: "Badge"
+    bind: "persistenceText"
+    hideWhenEmpty: true

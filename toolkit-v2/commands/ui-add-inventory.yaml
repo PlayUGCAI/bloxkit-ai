@@ -1,0 +1,24 @@
+schemaVersion: "1.0"
+name: /ui-add-inventory
+purpose: Add the built-in RobloxUI inventory prefab to the current project and generate a preview.
+scope: project-root
+arguments:
+  - name: --theme simulator
+    description: Optional theme profile. Supported profiles are simulator, tycoon, rpg, fighting, obby, and horror.
+  - name: --prompt "weapon loadout with rarity tags"
+    description: Optional prompt to refine the prefab copy while staying inside the allowlisted recipe.
+examples:
+  - command: /ui-add-inventory
+    description: Add the default inventory prefab.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: ui-cli
+  target: add-inventory
+docs:
+  summary: Add the built-in RobloxUI inventory prefab and immediately generate preview artifacts.

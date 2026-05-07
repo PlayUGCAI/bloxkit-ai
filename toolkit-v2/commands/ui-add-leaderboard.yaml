@@ -1,0 +1,26 @@
+schemaVersion: "1.0"
+name: /ui-add-leaderboard
+purpose: Add the built-in RobloxUI leaderboard prefab to the current project and generate a preview.
+scope: project-root
+arguments:
+  - name: --theme simulator
+    description: Optional theme profile. Supported profiles are simulator, tycoon, rpg, fighting, obby, and horror.
+  - name: --prompt "top players by kills"
+    description: Optional prompt to refine the prefab copy while staying inside the allowlisted recipe.
+examples:
+  - command: /ui-add-leaderboard
+    description: Add the default leaderboard prefab.
+  - command: /ui-add-leaderboard --theme rpg --prompt "top players by level"
+    description: Add an RPG-flavored leaderboard variant.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: ui-cli
+  target: add-leaderboard
+docs:
+  summary: Add the built-in RobloxUI leaderboard prefab and immediately generate preview artifacts.

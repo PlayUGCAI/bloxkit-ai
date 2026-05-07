@@ -1,0 +1,66 @@
+version: "1.1"
+id: "echohunt_hud"
+featureId: "ui_hud"
+name: "EchohuntHUD"
+source: "mixed"
+themeRef: "default_dark"
+autoRender: true
+safeArea: true
+responsiveProfile: "gamepad_desktop_mobile"
+stateRemote: "HudStateChanged"
+initialState:
+  status: "Lobby"
+  objective: "Step onto the queue pad to start Day 1."
+  keyText: "Keys: 0/3"
+  healthText: "Health: 100"
+  healthPercent: 1
+  threat: "Threat: Calm"
+  queueText: "Queue: 0 players"
+  inventoryText: "Inventory: 0 keys"
+layout:
+  x: 20
+  y: 20
+  width: 420
+  height: 260
+  padding: 12
+  spacing: 6
+components:
+  - id: "hud_panel"
+    kind: "Panel"
+    title: "ECHOHUNT"
+    layout:
+      flow: "vertical"
+      spacing: 6
+      padding: 12
+    children:
+      - "round_status"
+      - "objective_text"
+      - "queue_counter"
+      - "key_counter"
+      - "inventory_strip"
+      - "health_bar"
+      - "threat_indicator"
+  - id: "round_status"
+    kind: "SectionHeader"
+    bind: "status"
+  - id: "objective_text"
+    kind: "Text"
+    bind: "objective"
+    height: 42
+  - id: "queue_counter"
+    kind: "Text"
+    bind: "queueText"
+  - id: "key_counter"
+    kind: "Text"
+    bind: "keyText"
+  - id: "inventory_strip"
+    kind: "Text"
+    bind: "inventoryText"
+  - id: "health_bar"
+    kind: "ProgressBar"
+    bind: "healthText"
+    progressBind: "healthPercent"
+    height: 34
+  - id: "threat_indicator"
+    kind: "Badge"
+    bind: "threat"

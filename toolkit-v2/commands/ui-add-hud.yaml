@@ -1,0 +1,22 @@
+schemaVersion: "1.0"
+name: /ui-add-hud
+purpose: Add the built-in RobloxUI HUD prefab to the current project and generate a preview.
+scope: project-root
+arguments:
+  - name: --theme simulator
+    description: Optional theme profile. Supported profiles are simulator, tycoon, rpg, fighting, obby, and horror.
+examples:
+  - command: /ui-add-hud
+    description: Add the default HUD prefab.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: ui-cli
+  target: add-hud
+docs:
+  summary: Add the built-in RobloxUI HUD prefab and immediately generate preview artifacts.

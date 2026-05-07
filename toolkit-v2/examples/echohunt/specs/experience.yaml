@@ -1,0 +1,49 @@
+schemaVersion: "1.0"
+projectName: "ECHOHUNT"
+slug: "echohunt"
+defaultPlace: "hub"
+places:
+  - "place-hub.yaml"
+  - "place-factory-day1.yaml"
+systems:
+  - place_management
+  - player_lifecycle
+  - ui
+  - input
+  - audio
+  - proximity
+  - inventory
+  - leaderboards
+  - npc_ai
+  - teleportation
+  - data_persistence
+  - zones
+featureFiles:
+  - "feature-core-loop.yaml"
+  - "feature-clicker-ai.yaml"
+  - "feature-ui-hud.yaml"
+assetFiles:
+  - "asset-clicker-placeholder.yaml"
+  - "asset-key-placeholder.yaml"
+  - "asset-door-sfx-placeholder.yaml"
+uiThemeFiles:
+  - "ui-theme/default-dark.yaml"
+uiComponentMapFiles:
+  - "ui-component-map/default.yaml"
+uiScreenFiles:
+  - "ui-screen/hud.yaml"
+testing:
+  testSuites:
+    - contract
+    - studio_run_smoke
+    - mcp_day1_escape
+  requiredInstancePaths:
+    - "Workspace.EchohuntGenerated"
+    - "Workspace.EchohuntGenerated.Hub"
+    - "Workspace.EchohuntGenerated.Day1"
+    - "Workspace.EchohuntGenerated.SafeRoom"
+    - "Workspace.EchohuntGenerated.Interactables"
+mcp:
+  mode: "required-discovery-and-runtime"
+rojo:
+  servePort: 34872

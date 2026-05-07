@@ -1,0 +1,32 @@
+schemaVersion: "1.0"
+name: /new-feature
+purpose: Scaffold a new feature spec from natural language without hand-editing the project manifest.
+scope: project-root
+arguments:
+  - name: "\"Feature Name\""
+    required: true
+    description: Human-readable feature name.
+  - name: --systems ui,inventory
+    description: Comma-separated system bundle ids.
+  - name: --summary "One line summary"
+    description: Optional feature summary.
+examples:
+  - command: /new-feature "Inventory Upgrade Loop" --systems ui,inventory
+    description: Add a UI and inventory-backed feature scaffold.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: project-workspace
+  target: feature
+  passthrough: true
+docs:
+  summary: Create a new feature spec and any starter UI scaffolds needed for it.
+  whatItDoes:
+    - Creates the feature spec.
+    - Updates the experience manifest.
+    - Adds a starter UI screen when the feature uses the ui system.

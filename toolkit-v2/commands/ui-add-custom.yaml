@@ -1,0 +1,21 @@
+schemaVersion: "1.0"
+name: /ui-add-custom
+purpose: Map a custom UI description into the closest allowlisted RobloxUI prefab recipe and generate a preview.
+scope: project-root
+arguments:
+  - name: "<description>"
+    required: true
+    description: Describe the UI you want. The compiler will map it into the closest allowlisted prefab recipe.
+  - name: --theme simulator
+    description: Optional theme profile. Supported profiles are simulator, tycoon, rpg, fighting, obby, and horror.
+examples:
+  - command: /ui-add-custom "pet hatching purchase screen"
+    description: Generate a custom screen from the closest approved prefab recipe.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces: []
+execution:
+  kind: ui-cli
+  target: add-custom
+docs:
+  summary: Generate custom UI by mapping the prompt into the closest allowlisted RobloxUI prefab recipe.

@@ -1,0 +1,24 @@
+schemaVersion: "1.0"
+name: /ui-add-popup
+purpose: Add the built-in RobloxUI popup prefab to the current project and generate a preview.
+scope: project-root
+arguments:
+  - name: --theme simulator
+    description: Optional theme profile. Supported profiles are simulator, tycoon, rpg, fighting, obby, and horror.
+  - name: --prompt "confirm purchase"
+    description: Optional prompt to refine the popup copy while staying inside the allowlisted recipe.
+examples:
+  - command: /ui-add-popup
+    description: Add the default popup prefab.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: ui-cli
+  target: add-popup
+docs:
+  summary: Add the built-in RobloxUI popup prefab and immediately generate preview artifacts.

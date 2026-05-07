@@ -1,0 +1,27 @@
+schemaVersion: "1.0"
+name: /travel-proof
+purpose: Generate the travel proof runbook and JSON artifact for the current project.
+scope: project-root
+arguments: []
+examples:
+  - command: /travel-proof
+    description: Build the current project and write the travel proof reports.
+prerequisites:
+  - Run this from a Bloxkit project root.
+manualSteps:
+  - Open the built .rbxl in Studio.
+  - Follow the travel proof runbook.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: project-workspace
+  target: travel
+docs:
+  summary: Prepare the multi-place travel validation reports and build artifacts.
+  whatItDoes:
+    - Runs doctor checks.
+    - Builds the project.
+    - Writes the travel proof report and JSON artifact.

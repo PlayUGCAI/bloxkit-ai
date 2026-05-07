@@ -1,0 +1,44 @@
+id: "ui_hud"
+name: "HUD and Run Feedback"
+summary: "Display health, key count, day state, inventory, and threat feedback using the canonical UI system."
+systems:
+  - ui
+  - inventory
+  - audio
+serverModules:
+  - HudStateService
+clientModules: []
+sharedModules: []
+remotes:
+  - name: "HudStateChanged"
+    type: "RemoteEvent"
+    owner: "server"
+    authority: "server"
+runtimeFlows:
+  - "hud_updates_during_escape"
+playflowImplementations:
+  - id: "hud_updates_during_escape"
+    driverModule: "EchohuntPlayflowDriver"
+    driverFunction: "RunEscapeLoop"
+    notes: "Use the returned timeline snapshots to verify HUD text changes across the run."
+    preconditions:
+      - "Start Play mode and wait for EchohuntHUD to render."
+      - "Confirm the queue stand and Day1 world are present."
+    postconditions:
+      - "The returned timeline includes after_queue, after_countdown, after_keys, after_exit, and after_reset."
+      - "HUD snapshots include round_status, key_counter, inventory_strip, health_bar, and threat_indicator values."
+    uiAssertions:
+      - screen: "EchohuntHUD"
+        components:
+          - "round_status"
+          - "key_counter"
+          - "inventory_strip"
+          - "health_bar"
+          - "threat_indicator"
+    failureHints:
+      - "If the HUD never appears, confirm UiRuntimeController is loaded and HudStateChanged exists under ReplicatedStorage.Remotes."
+      - "If round_status never reaches Day1, verify QueueStand.QueuePrompt still exists in Workspace."
+acceptanceCriteria:
+  - "The HUD renders from the canonical UI schema."
+  - "Key count, health, and day state update during play."
+  - "Threat feedback appears during investigations and chases."

@@ -1,0 +1,19 @@
+version: "1.1"
+id: "default_dark"
+name: "Default Dark"
+source: "external_spec"
+tokens:
+  colors:
+    background: [14, 18, 28]
+    surface: [25, 30, 43]
+    accent: [91, 167, 255]
+    text: [242, 240, 231]
+    muted: [160, 170, 190]
+    danger: [226, 71, 87]
+    success: [116, 196, 118]
+  numbers:
+    padding: 12
+    cornerRadius: 12
+    spaceSmall: 8
+    spaceMedium: 12
+    spaceLarge: 20

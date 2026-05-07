@@ -1,0 +1,12 @@
+schemaVersion: "1.0"
+public: false
+name: /sync-roblox-knowledge
+purpose: Refresh local Roblox knowledge snapshots used by the toolkit.
+scope: repo-root
+surfaces: []
+execution:
+  kind: repo-script
+  target: sync-roblox-knowledge.mjs
+  passthrough: true
+docs:
+  summary: Internal knowledge refresh command.

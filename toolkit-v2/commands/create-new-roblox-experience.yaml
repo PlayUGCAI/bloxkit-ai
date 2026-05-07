@@ -1,0 +1,16 @@
+schemaVersion: "1.0"
+public: false
+name: /create-new-roblox-experience
+purpose: Scaffold a new Roblox game from canonical specs without running the full onboarding wrapper.
+scope: repo-root
+arguments:
+  - name: "\"My First Game\""
+    required: true
+    description: Quoted game name.
+surfaces: []
+execution:
+  kind: repo-script
+  target: create-experience.mjs
+  passthrough: true
+docs:
+  summary: Internal scaffolding command used by /new-game.

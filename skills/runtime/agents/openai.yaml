@@ -1,0 +1,5 @@
+interface:
+  display_name: Runtime
+  short_description: Prepare the runtime checklist and build artifacts for Studio validation.
+  default_prompt: Use /runtime to generate the runtime validation checklist for
+    the current project.

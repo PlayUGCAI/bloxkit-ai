@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Bloxkit Feature Spec",
+  "type": "object",
+  "required": ["id", "name", "summary", "systems", "serverModules", "clientModules", "sharedModules", "remotes", "runtimeFlows", "acceptanceCriteria"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "systems": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "serverModules": { "type": "array", "items": { "type": "string" } },
+    "clientModules": { "type": "array", "items": { "type": "string" } },
+    "sharedModules": { "type": "array", "items": { "type": "string" } },
+    "remotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "owner", "authority"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string", "enum": ["RemoteEvent", "RemoteFunction"] },
+          "owner": { "type": "string", "enum": ["server", "client"] },
+          "authority": { "type": "string", "enum": ["server", "client", "shared"] }
+        }
+      }
+    },
+    "runtimeFlows": { "type": "array", "items": { "type": "string" } },
+    "playflowImplementations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "driverModule", "driverFunction"],
+        "properties": {
+          "id": { "type": "string" },
+          "driverModule": { "type": "string" },
+          "driverFunction": { "type": "string" },
+          "notes": { "type": "string" },
+          "preconditions": { "type": "array", "items": { "type": "string" } },
+          "postconditions": { "type": "array", "items": { "type": "string" } },
+          "failureHints": { "type": "array", "items": { "type": "string" } },
+          "uiAssertions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["screen"],
+              "properties": {
+                "screen": { "type": "string" },
+                "components": { "type": "array", "items": { "type": "string" } },
+                "expectTexts": { "type": "array", "items": { "type": "string" } }
+              },
+              "additionalProperties": false
+            }
+          },
+          "persistenceAssertions": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "acceptanceCriteria": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+  }
+}

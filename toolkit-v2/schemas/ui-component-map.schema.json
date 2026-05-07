@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Bloxkit UI Component Map Spec",
+  "type": "object",
+  "required": ["id", "name", "mappings"],
+  "properties": {
+    "version": { "type": "string" },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "string",
+      "enum": ["prefab", "external_spec", "mixed"]
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sourceComponent", "uiKind"],
+        "properties": {
+          "sourceComponent": { "type": "string", "minLength": 1 },
+          "uiKind": { "type": "string", "minLength": 1 },
+          "runtimeModule": { "type": "string" },
+          "notes": { "type": "string" },
+          "defaultProps": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

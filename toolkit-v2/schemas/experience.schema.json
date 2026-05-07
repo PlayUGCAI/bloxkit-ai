@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Bloxkit Experience Spec",
+  "type": "object",
+  "required": ["schemaVersion", "projectName", "slug", "defaultPlace", "places", "systems", "featureFiles", "testing", "mcp"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "projectName": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "minLength": 1 },
+    "defaultPlace": { "type": "string", "minLength": 1 },
+    "places": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "systems": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "featureFiles": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "assetFiles": { "type": "array", "items": { "type": "string" } },
+    "uiFiles": { "type": "array", "items": { "type": "string" } },
+    "uiScreenFiles": { "type": "array", "items": { "type": "string" } },
+    "uiThemeFiles": { "type": "array", "items": { "type": "string" } },
+    "uiComponentMapFiles": { "type": "array", "items": { "type": "string" } },
+    "testing": {
+      "type": "object",
+      "required": ["testSuites"],
+      "properties": {
+        "testSuites": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "requiredInstancePaths": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "mcp": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["required-discovery-and-runtime", "required-runtime-only", "optional"]
+        }
+      }
+    },
+    "rojo": {
+      "type": "object",
+      "properties": {
+        "servePort": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "serveAddress": { "type": "string", "minLength": 1 },
+        "servePlaceIds": { "type": "array", "items": { "type": "integer" } },
+        "placeId": { "type": "integer" },
+        "gameId": { "type": "integer" }
+      }
+    }
+  }
+}

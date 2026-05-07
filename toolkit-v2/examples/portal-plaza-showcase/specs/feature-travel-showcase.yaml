@@ -1,0 +1,71 @@
+id: "travel_showcase"
+name: "Travel Showcase"
+summary: "Render a semantic place-flow console and prove local place travel plus published teleport request generation from canonical place specs."
+systems:
+  - ui
+  - teleportation
+  - zones
+  - place_management
+serverModules:
+  - TravelShowcaseService
+clientModules: []
+sharedModules:
+  - TravelShowcasePlayflowDriver
+remotes:
+  - name: "TravelShowcaseStateChanged"
+    type: "RemoteEvent"
+    owner: "server"
+    authority: "server"
+  - name: "TravelShowcaseAction"
+    type: "RemoteFunction"
+    owner: "server"
+    authority: "server"
+runtimeFlows:
+  - "travel_console_visible"
+  - "local_place_cycle"
+  - "published_request_preview"
+playflowImplementations:
+  - id: "travel_console_visible"
+    driverModule: "TravelShowcasePlayflowDriver"
+    driverFunction: "RunConsoleVisible"
+    notes: "Captures the semantic place-flow console so UI state and route cards can be inspected through UiRuntimeSnapshot."
+    preconditions:
+      - "PortalPlazaConsole is visible in PlayerGui."
+    postconditions:
+      - "The returned snapshot contains current place, route cards, and published preview sections."
+    uiAssertions:
+      - screen: "PortalPlazaConsole"
+        components:
+          - "travel_status"
+          - "route_rows"
+          - "published_card"
+  - id: "local_place_cycle"
+    driverModule: "TravelShowcasePlayflowDriver"
+    driverFunction: "RunLocalPlaceCycle"
+    notes: "Uses the server-owned TravelShowcaseAction remote to cycle hub -> gallery -> control -> hub and records UI snapshots after each step."
+    preconditions:
+      - "TravelShowcaseAction exists in ReplicatedStorage.Remotes."
+    postconditions:
+      - "The returned timeline includes hub, gallery, control room, and hub reset snapshots."
+      - "Travel status text updates to the active place after each travel step."
+    uiAssertions:
+      - screen: "PortalPlazaConsole"
+        components:
+          - "travel_status"
+          - "route_rows"
+          - "place_tags"
+  - id: "published_request_preview"
+    driverModule: "TravelShowcasePlayflowDriver"
+    driverFunction: "RunPublishedRequestPreview"
+    notes: "Generates a preview published travel request without leaving the local place so place spec metadata can be verified before real teleport tests."
+    postconditions:
+      - "The returned preview contains mode, targetPublishedPlaceId, label, and merged context when a place has published travel enabled."
+      - "If no place has published travel configured yet, the preview explains that configuration is pending."
+    uiAssertions:
+      - screen: "PortalPlazaConsole"
+        components:
+          - "published_card"
+acceptanceCriteria:
+  - "A multi-place travel console renders from the canonical UI spec with route cards and travel summaries."
+  - "The example can cycle through local place states without bespoke Studio edits."
+  - "The same place specs can produce a published teleport request preview for future cross-place proof."

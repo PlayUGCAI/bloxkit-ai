@@ -1,0 +1,17 @@
+std = "roblox"
+
+[lints]
+# Standard Selene rules
+undefined_variable = "deny"
+unused_variable = "warn"
+unreachable_code = "deny"
+type_check_inside_call = "warn"
+multiple_statements = "warn"
+empty_if = "warn"
+if_same_then_else = "warn"
+parenthese_conditions = "warn"
+shadowing = "warn"
+unscoped_variables = "warn"
+
+[config]
+exclude = ["**/node_modules/**", "**/build/**", "**/dist/**", "**/tests/**"]

@@ -1,0 +1,62 @@
+id: "simulator_ui"
+name: "Simulator HUD"
+summary: "Display cash, batteries, inventory, zone, rebirths, tasks, and tutorial goals in a clean simulator HUD."
+systems:
+  - ui
+  - audio
+serverModules:
+  - ScrapSimulatorService
+clientModules:
+  - ScrapActionsController
+sharedModules: []
+remotes:
+  - name: "ScrapHudStateChanged"
+    type: "RemoteEvent"
+    owner: "server"
+    authority: "server"
+runtimeFlows:
+  - "hud_updates"
+  - "console_panels"
+playflowImplementations:
+  - id: "hud_updates"
+    driverModule: "ScrapSimulatorPlayflowDriver"
+    driverFunction: "RunCollectScrapLoop"
+    notes: "Inspect the returned HUD snapshots to confirm bound values update after collection."
+    preconditions:
+      - "ScrapSimulatorHUD is visible in PlayerGui."
+    postconditions:
+      - "The returned HUD snapshots contain cash_text, inventory_text, zone_text, rebirth_text, and persistence_text entries."
+    uiAssertions:
+      - screen: "ScrapSimulatorHUD"
+        components:
+          - "cash_text"
+          - "inventory_text"
+          - "zone_text"
+          - "rebirth_text"
+          - "persistence_text"
+    failureHints:
+      - "If HUD text is empty, inspect UiRuntimeSnapshot and ScrapHudStateChanged."
+  - id: "console_panels"
+    driverModule: "ScrapSimulatorPlayflowDriver"
+    driverFunction: "RunConsolePanelLoop"
+    notes: "Captures the semantic console screen before and after a dev preset so tabs, cards, lists, and offer panels can be inspected through UiRuntimeSnapshot."
+    preconditions:
+      - "ScrapSimulatorConsole is visible in PlayerGui."
+    postconditions:
+      - "The returned snapshots contain the console screen with tabs, economy bar, quest rows, and offer cards."
+      - "The post-preset snapshot reflects updated economy and progression values."
+    uiAssertions:
+      - screen: "ScrapSimulatorConsole"
+        components:
+          - "panel_tabs"
+          - "economy_bar"
+          - "meta_card"
+          - "quest_rows"
+          - "offer_cards"
+    failureHints:
+      - "If the console screen is missing, inspect UiRuntimeController and the simulator console ui-screen spec."
+acceptanceCriteria:
+  - "The HUD updates whenever core simulator state changes."
+  - "A new player can understand what to do next from the HUD alone."
+  - "Quest, daily, and tutorial state are visible without opening extra menus."
+  - "A semantic simulator side panel renders from the canonical UI spec using tabs, cards, quest rows, and offer cards."

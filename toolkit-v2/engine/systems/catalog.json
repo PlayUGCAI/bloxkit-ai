@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "description": "Roblox-native UI schema, rendering, theming, and interaction contracts.",
+    "bundleFiles": ["shared", "client", "tests", "ui-spec"]
+  },
+  "data_persistence": {
+    "description": "Profile/state persistence contracts and migration rules.",
+    "bundleFiles": ["shared", "server", "tests"]
+  },
+  "place_management": {
+    "description": "Place manifests, place-scoped runtime modules, and startup rules.",
+    "bundleFiles": ["shared", "server", "tests", "place-spec"]
+  },
+  "teleportation": {
+    "description": "Cross-place and intra-experience travel contracts.",
+    "bundleFiles": ["shared", "server", "tests"]
+  },
+  "player_lifecycle": {
+    "description": "Join/leave/spawn/death/respawn lifecycle handling.",
+    "bundleFiles": ["shared", "server", "client", "tests"]
+  },
+  "zones": {
+    "description": "Lobby/game-area/safe-room zone ownership and transitions.",
+    "bundleFiles": ["shared", "server", "tests"]
+  },
+  "profiling": {
+    "description": "Performance instrumentation and runtime smoke budgets.",
+    "bundleFiles": ["shared", "server", "tests"]
+  },
+  "audio": {
+    "description": "Music, SFX, playback ownership, and fallback asset rules.",
+    "bundleFiles": ["shared", "server", "client", "tests", "asset-spec"]
+  },
+  "spawning": {
+    "description": "Runtime object/NPC/item spawn ownership and placement rules.",
+    "bundleFiles": ["shared", "server", "tests"]
+  },
+  "npc_ai": {
+    "description": "AI state machines, senses, pathfinding, and encounter logic.",
+    "bundleFiles": ["shared", "server", "tests"]
+  },
+  "equipment": {
+    "description": "Held items, tools, weapons, and slot ownership.",
+    "bundleFiles": ["shared", "server", "client", "tests"]
+  },
+  "leaderboards": {
+    "description": "Score/points/leaderstats and surface UI rules.",
+    "bundleFiles": ["shared", "server", "client", "tests"]
+  },
+  "inventory": {
+    "description": "Item ownership, capacity, stackability, and persistence rules.",
+    "bundleFiles": ["shared", "server", "client", "tests", "ui-spec"]
+  },
+  "input": {
+    "description": "Cross-platform input actions, bindings, and contexts.",
+    "bundleFiles": ["shared", "client", "tests"]
+  },
+  "proximity": {
+    "description": "Spatial interaction, line-of-sight, and trigger contracts.",
+    "bundleFiles": ["shared", "server", "client", "tests"]
+  }
+}

@@ -1,0 +1,26 @@
+schemaVersion: "1.0"
+name: /test
+aliases:
+  - /run-tests
+purpose: Run the project validation pipeline and produce a fresh build.
+scope: project-root
+arguments: []
+examples:
+  - command: /test
+    description: Run the validation pipeline for the current project.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: project-workspace
+  target: test
+docs:
+  summary: Validate the current project and build a fresh place file.
+  whatItDoes:
+    - Runs doctor checks.
+    - Builds the generated project.
+    - Prints the next runtime validation step.

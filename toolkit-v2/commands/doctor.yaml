@@ -1,0 +1,23 @@
+schemaVersion: "1.0"
+name: /doctor
+purpose: Audit the current project for config drift, missing files, and validation risks.
+scope: project-root
+arguments: []
+examples:
+  - command: /doctor
+    description: Run the project doctor on the current project.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: project-workspace
+  target: doctor
+docs:
+  summary: Audit the current project and write the doctor report.
+  whatItDoes:
+    - Checks generated project drift and missing files.
+    - Writes an actionable audit report.

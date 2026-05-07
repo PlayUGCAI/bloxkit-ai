@@ -1,0 +1,102 @@
+version: "1.1"
+id: "scrap_simulator_console"
+featureId: "simulator_ui"
+name: "ScrapSimulatorConsole"
+source: "external_spec"
+themeRef: "default_dark"
+autoRender: true
+safeArea: true
+responsiveProfile: "gamepad_desktop_mobile"
+stateRemote: "ScrapHudStateChanged"
+initialState:
+  panelTabs:
+    - id: "overview"
+      label: "Overview"
+      selected: true
+    - id: "upgrades"
+      label: "Upgrades"
+      selected: false
+    - id: "rebirth"
+      label: "Rebirth"
+      selected: false
+  selectedPanelTab: "overview"
+  economyText: "Economy runway: 0 / 250.0k"
+  economyProgress: 0
+  questRows:
+    - id: "collect_scrap"
+      label: "Collect 50 scrap"
+      value: "0/50"
+      description: "Rewards 500 cash and 2 batteries"
+      badge: "Active"
+  offerCards:
+    - id: "upgrade_radius"
+      label: "Radius"
+      value: "$100"
+      description: "Next value 22"
+      badge: "Upgrade"
+    - id: "upgrade_capacity"
+      label: "Capacity"
+      value: "$100"
+      description: "Next value 50"
+      badge: "Upgrade"
+  metaSummary: "Lifetime scrap 0 | Zones 1/3 | Bots owned 0 | Daily streak 0"
+  crateSummary: "Starter Yard crate costs 250 and the daily reward is claimable."
+layout:
+  x: 460
+  y: 20
+  width: 360
+  height: 520
+  padding: 14
+  spacing: 10
+components:
+  - id: "console_panel"
+    kind: "Panel"
+    title: "Yard Console"
+    layout:
+      flow: "vertical"
+      spacing: 10
+      padding: 12
+    children:
+      - "panel_tabs"
+      - "economy_bar"
+      - "meta_card"
+      - "crate_card"
+      - "quest_scroll"
+      - "offer_cards"
+  - id: "panel_tabs"
+    kind: "Tabs"
+    itemsBind: "panelTabs"
+    selectedBind: "selectedPanelTab"
+    height: 34
+  - id: "economy_bar"
+    kind: "CurrencyBar"
+    title: "Economy Runway"
+    bind: "economyText"
+    progressBind: "economyProgress"
+    height: 42
+  - id: "meta_card"
+    kind: "Card"
+    title: "Long-Term Progress"
+    bind: "metaSummary"
+    height: 78
+  - id: "crate_card"
+    kind: "Card"
+    title: "Crate + Daily Status"
+    bind: "crateSummary"
+    height: 66
+  - id: "quest_scroll"
+    kind: "ScrollArea"
+    title: "Quest Board"
+    height: 142
+    children:
+      - "quest_rows"
+  - id: "quest_rows"
+    kind: "QuestRow"
+    itemsBind: "questRows"
+    emptyText: "No quest data"
+  - id: "offer_cards"
+    kind: "ShopOfferCard"
+    title: "Next Upgrades"
+    itemsBind: "offerCards"
+    emptyText: "No offers available"
+    height: 172

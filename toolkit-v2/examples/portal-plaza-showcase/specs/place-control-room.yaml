@@ -1,0 +1,18 @@
+id: control_room
+name: Control Room
+role: safe_room
+travelLabel: Control Room
+publishedTravelEnabled: false
+localTravelEnabled: true
+arrivalContextDefaults:
+  source: generated_add_place
+tags:
+  - control
+  - ops
+serverSystems:
+  - place_management
+  - zones
+clientSystems: []
+teleportTargets:
+  - hub
+  - gallery_wing

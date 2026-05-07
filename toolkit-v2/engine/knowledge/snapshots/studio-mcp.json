@@ -1,0 +1,24 @@
+{
+  "id": "studio-mcp",
+  "url": "https://create.roblox.com/docs/studio/mcp",
+  "fetchedAt": "2026-03-13T17:10:34.573Z",
+  "kind": "doc",
+  "title": "Connect to the Roblox Studio MCP Server",
+  "summary": "Learn how to connect your AI coding tools to Roblox Studio, enabling them to read your game structure, edit scripts, insert models, execute code, and control play mode — all from natural language prompts.",
+  "detectedTools": [
+    "script_read",
+    "multi_edit",
+    "script_search",
+    "script_grep",
+    "search_game_tree",
+    "inspect_instance",
+    "execute_luau",
+    "start_stop_play",
+    "console_output",
+    "character_navigation",
+    "keyboard_input",
+    "mouse_input",
+    "list_roblox_studios",
+    "set_active_studio"
+  ]
+}

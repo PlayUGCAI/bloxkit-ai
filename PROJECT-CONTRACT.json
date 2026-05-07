@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Bloxkit AI Engine Project Contract",
+  "description": "Validation rules for AI-assisted development of the bloxkit-ai bootstrap-and-upgrade toolkit. Used by MCP validate_contract() tool.",
+  "version": "1.0.0",
+  "updated": "2025-10-01",
+
+  "placement_rules": {
+    "description": "Where different script types must be placed",
+    "server_scripts": {
+      "allowed_locations": [
+        "ServerScriptService/Services/*.lua",
+        "ServerScriptService/ServerInit.server.lua"
+      ],
+      "forbidden_locations": [
+        "StarterPlayer/**",
+        "StarterGui/**",
+        "ReplicatedStorage/**"
+      ],
+      "rules": [
+        "Server-side game logic MUST be in ServerScriptService/Services/",
+        "Services MUST be ModuleScripts (.lua extension)",
+        "Entry point is ServerInit.server.lua (Script)",
+        "NEVER put LocalScripts in ServerScriptService"
+      ]
+    },
+    "client_scripts": {
+      "allowed_locations": [
+        "StarterPlayer/StarterPlayerScripts/ClientLoader.client.lua",
+        "ReplicatedStorage/Shared/Client/*.lua"
+      ],
+      "forbidden_locations": [
+        "ServerScriptService/**"
+      ],
+      "rules": [
+        "Client-side logic MUST be ModuleScripts in ReplicatedStorage/Shared/Client/",
+        "ONLY ClientLoader.client.lua is allowed in StarterPlayerScripts",
+        "ClientLoader is the ONLY LocalScript allowed",
+        "All other client code MUST be ModuleScripts",
+        "NEVER put Scripts in StarterPlayerScripts"
+      ]
+    },
+    "shared_modules": {
+      "allowed_locations": [
+        "ReplicatedStorage/Shared/*.lua",
+        "ReplicatedStorage/Shared/Client/*.lua",
+        "ReplicatedStorage/Shared/UI/*.lua"
+      ],
+      "forbidden_locations": [
+        "ServerScriptService/**",
+        "StarterPlayer/**"
+      ],
+      "rules": [
+        "Shared modules MUST be ModuleScripts (.lua)",
+        "Config, Logger, ServiceManager, RemoteManager live in Shared/",
+        "Client-specific modules in Shared/Client/",
+        "UI components in Shared/UI/",
+        "NEVER put .server.lua or .client.lua in Shared/"
+      ]
+    },
+    "remotes": {
+      "allowed_locations": [
+        "ReplicatedStorage/Remotes/*"
+      ],
+      "rules": [
+        "ALL RemoteEvents/Functions MUST be in ReplicatedStorage/Remotes/",
+        "Use RemoteEvent for fire-and-forget communication",
+        "Use RemoteFunction for request-response patterns",
+        "Name remotes with PascalCase (e.g., RequestQueueData, JoinQueue)"
+      ]
+    }
+  },
+
+  "naming_conventions": {
+    "description": "File naming rules that AI MUST follow",
+    "rules": {
+      "module_scripts": {
+        "extension": ".lua",
+        "examples": [
+          "PartyService.lua",
+          "QueueService.lua",
+          "InputManager.lua",
+          "Config.lua"
+        ],
+        "pattern": "^[A-Z][a-zA-Z0-9]*\\.lua$",
+        "description": "PascalCase, .lua extension only"
+      },
+      "server_scripts": {
+        "extension": ".server.lua",
+        "examples": [
+          "ServerInit.server.lua"
+        ],
+        "pattern": "^[A-Z][a-zA-Z0-9]*\\.server\\.lua$",
+        "description": "PascalCase, .server.lua extension (RARE, only for entry points)"
+      },
+      "client_scripts": {
+        "extension": ".client.lua",
+        "examples": [
+          "ClientLoader.client.lua"
+        ],
+        "pattern": "^[A-Z][a-zA-Z0-9]*\\.client\\.lua$",
+        "description": "PascalCase, .client.lua extension (RARE, only for ClientLoader)"
+      },
+      "remotes": {
+        "no_extension": true,
+        "examples": [
+          "RequestQueueData",
+          "JoinQueue",
+          "LeaveQueue"
+        ],
+        "pattern": "^[A-Z][a-zA-Z0-9]*$",
+        "description": "PascalCase, no file extension (Roblox Instances)"
+      }
+    }
+  },
+
+  "architecture_rules": {
+    "description": "Core architecture patterns that MUST be followed",
+    "bootstrap": {
+      "server": {
+        "entry_point": "ServerScriptService/ServerInit.server.lua",
+        "method": "ServiceManager",
+        "order": [
+          "ServerInit.server.lua loads ServiceManager",
+          "ServiceManager initializes services from Services/ folder",
+          "Services Initialize() methods called",
+          "Services Start() methods called"
+        ],
+        "rules": [
+          "NEVER bypass ServiceManager initialization",
+          "Services MUST have Initialize() and Start() methods",
+          "Services MUST return a table",
+          "Services MUST be ModuleScripts"
+        ]
+      },
+      "client": {
+        "entry_point": "StarterPlayer/StarterPlayerScripts/ClientLoader.client.lua",
+        "method": "ClientLoader",
+        "order": [
+          "ClientLoader.client.lua loads",
+          "ClientLoader requires modules from Shared/Client/",
+          "Modules Initialize() methods called in order",
+          "Modules Start() methods called"
+        ],
+        "rules": [
+          "NEVER create .client.lua scripts other than ClientLoader",
+          "Client modules MUST be ModuleScripts in Shared/Client/",
+          "Client modules MUST have Initialize() and Start() methods",
+          "Client modules MUST return a table"
+        ]
+      }
+    },
+    "communication": {
+      "client_to_server": {
+        "method": "RemoteEvent:FireServer(data)",
+        "validation": "Server MUST validate all client data",
+        "rules": [
+          "NEVER trust client-provided data",
+          "ALWAYS validate on server",
+          "Use RemoteManager for consistent remote access"
+        ]
+      },
+      "server_to_client": {
+        "method": "RemoteEvent:FireClient(player, data)",
+        "rules": [
+          "Use FireClient for specific players",
+          "Use FireAllClients for broadcasts",
+          "NEVER send sensitive data to clients"
+        ]
+      },
+      "service_to_service": {
+        "method": "ServiceManager.GetService(name)",
+        "rules": [
+          "Services access each other via ServiceManager",
+          "NEVER directly require services",
+          "Services MUST be initialized before access"
+        ]
+      }
+    },
+    "security": {
+      "rules": [
+        "NEVER store sensitive data on client (passwords, tokens, admin status)",
+        "ALWAYS validate purchases on server",
+        "ALWAYS rate-limit client requests",
+        "NEVER expose server-only logic to client",
+        "Use HTTPS for external API calls",
+        "Validate ALL user input"
+      ]
+    }
+  },
+
+  "dependency_rules": {
+    "description": "Allowed dependencies and load order",
+    "core_modules": {
+      "ServiceManager": {
+        "location": "ReplicatedStorage/Shared/ServiceManager.lua",
+        "type": "ModuleScript",
+        "loaded_by": "ServerInit.server.lua",
+        "can_be_required_by": ["server", "client"],
+        "dependencies": []
+      },
+      "RemoteManager": {
+        "location": "ReplicatedStorage/Shared/RemoteManager.lua",
+        "type": "ModuleScript",
+        "loaded_by": "ServiceManager",
+        "can_be_required_by": ["server", "client"],
+        "dependencies": []
+      },
+      "Logger": {
+        "location": "ReplicatedStorage/Shared/Logger.lua",
+        "type": "ModuleScript",
+        "can_be_required_by": ["server", "client"],
+        "dependencies": ["Config"]
+      },
+      "Config": {
+        "location": "ReplicatedStorage/Shared/Config.lua",
+        "type": "ModuleScript",
+        "can_be_required_by": ["server", "client"],
+        "dependencies": []
+      }
+    },
+    "forbidden_frameworks": [
+      "Knit",
+      "Matter",
+      "Fusion",
+      "Roact"
+    ],
+    "rules": [
+      "NEVER adopt libraries that require replacing ServiceManager",
+      "NEVER adopt frameworks listed in forbidden_frameworks",
+      "Libraries MUST work WITH our architecture, not replace it",
+      "All services MUST use ServiceManager pattern"
+    ]
+  },
+
+  "load_order_rules": {
+    "description": "Script loading order to prevent race conditions",
+    "server": {
+      "phase_1_bootstrap": [
+        "ServerInit.server.lua"
+      ],
+      "phase_2_core_modules": [
+        "ServiceManager.lua",
+        "RemoteManager.lua",
+        "Config.lua",
+        "Logger.lua"
+      ],
+      "phase_3_services": [
+        "DataManager.lua",
+        "Monetization.lua",
+        "PartyService.lua",
+        "QueueService.lua",
+        "TransportService.lua"
+      ],
+      "rules": [
+        "Bootstrap loads first",
+        "Core modules load before services",
+        "Services with dependencies load after their dependencies",
+        "Use Initialize() for setup, Start() for activation"
+      ]
+    },
+    "client": {
+      "phase_1_bootstrap": [
+        "ClientLoader.client.lua"
+      ],
+      "phase_2_client_modules": [
+        "InputManager.lua",
+        "ToolController.lua",
+        "QueueUIController.lua",
+        "ClientInit.lua"
+      ],
+      "rules": [
+        "ClientLoader loads first",
+        "InputManager loads first (other modules depend on it)",
+        "Controllers load after InputManager",
+        "Use Initialize() for setup, Start() for activation"
+      ]
+    }
+  },
+
+  "anti_patterns": {
+    "description": "Things AI MUST NEVER DO",
+    "forbidden": [
+      {
+        "pattern": "LocalScript in ServerScriptService",
+        "reason": "LocalScripts don't run on server",
+        "fix": "Use Script (.server.lua) or ModuleScript (.lua)"
+      },
+      {
+        "pattern": "Script in StarterPlayerScripts",
+        "reason": "Scripts don't run on client",
+        "fix": "Use LocalScript (.client.lua) or ModuleScript (.lua)"
+      },
+      {
+        "pattern": "Sensitive data in ReplicatedStorage",
+        "reason": "Client can read ReplicatedStorage",
+        "fix": "Keep sensitive data server-only in ServerStorage or ServerScriptService"
+      },
+      {
+        "pattern": "Client-trusted validation",
+        "reason": "Exploiters can modify client code",
+        "fix": "ALWAYS validate on server"
+      },
+      {
+        "pattern": "Bypassing ServiceManager",
+        "reason": "Breaks our architecture",
+        "fix": "Register service with ServiceManager"
+      },
+      {
+        "pattern": "Multiple .client.lua in StarterPlayerScripts",
+        "reason": "Creates race conditions and duplication",
+        "fix": "Use ClientLoader pattern with ModuleScripts in Shared/Client/"
+      },
+      {
+        "pattern": "require() of .server.lua or .client.lua",
+        "reason": "Cannot require Scripts or LocalScripts",
+        "fix": "Use .lua (ModuleScript) for anything that needs to be required"
+      },
+      {
+        "pattern": "Infinite loops without exit conditions",
+        "reason": "Crashes Studio",
+        "fix": "Add counter or timeout, use RunService for continuous operations"
+      },
+      {
+        "pattern": "WaitForChild without timeout",
+        "reason": "Can hang forever if object doesn't exist",
+        "fix": "Always provide timeout: WaitForChild('Name', 5)"
+      },
+      {
+        "pattern": "Direct access to player.Character without waiting",
+        "reason": "Character may not be loaded yet",
+        "fix": "Use: player.Character or player.CharacterAdded:Wait()"
+      }
+    ]
+  },
+
+  "best_practices": {
+    "description": "Patterns AI SHOULD follow",
+    "error_handling": [
+      "Use pcall() for potentially failing operations",
+      "Provide timeouts for WaitForChild",
+      "Log errors with context (Logger.Error)",
+      "Return errors as values, not throw"
+    ],
+    "performance": [
+      "Cache expensive lookups",
+      "Use RunService for frame updates",
+      "Batch operations when possible",
+      "Avoid per-frame expensive operations"
+    ],
+    "code_quality": [
+      "Use Luau type annotations",
+      "Document complex logic",
+      "Keep functions small and focused",
+      "Use meaningful variable names"
+    ],
+    "testing": [
+      "Validate feature works before declaring success",
+      "Test both solo and party scenarios",
+      "Check console for errors",
+      "Monitor performance"
+    ]
+  },
+
+  "validation_queries": {
+    "description": "Questions validate_contract() asks about a plan",
+    "questions": [
+      "Are all scripts placed in allowed locations?",
+      "Do script types match their locations (Script vs LocalScript vs ModuleScript)?",
+      "Are file naming conventions followed?",
+      "Are remotes in ReplicatedStorage/Remotes/?",
+      "Do services use ServiceManager pattern?",
+      "Is client-server communication secure?",
+      "Are dependencies available and loaded in correct order?",
+      "Are there any anti-patterns present?",
+      "Does the feature follow our architecture?",
+      "Will this cause race conditions?"
+    ]
+  },
+
+  "mcp_integration": {
+    "description": "How AI should use MCP tools with this contract",
+    "workflow": [
+      "1. Discovery: Call list_project_graph() to understand current state",
+      "2. Planning: Create plan based on discovery + this contract",
+      "3. Validation: Call validate_contract(plan) using these rules",
+      "4. Fix: If validation fails, fix plan and re-validate",
+      "5. Execution: Use MCP tools to apply validated plan",
+      "6. Testing: Call run_smoketest() to verify feature works"
+    ],
+    "required_tools": [
+      "list_project_graph",
+      "validate_contract",
+      "check_dependencies",
+      "detect_race_conditions",
+      "place_script",
+      "create_remote",
+      "run_smoketest"
+    ]
+  }
+}

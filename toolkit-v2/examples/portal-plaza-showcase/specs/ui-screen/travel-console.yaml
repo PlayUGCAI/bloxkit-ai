@@ -1,0 +1,93 @@
+version: "1.1"
+id: "portal_plaza_console"
+featureId: "travel_showcase"
+name: "PortalPlazaConsole"
+source: "external_spec"
+themeRef: "default_dark"
+autoRender: true
+safeArea: true
+responsiveProfile: "gamepad_desktop_mobile"
+stateRemote: "TravelShowcaseStateChanged"
+initialState:
+  travelStatus: "Current place: Portal Plaza Hub"
+  routeRows:
+    - id: "hub"
+      label: "Portal Plaza Hub"
+      value: "Hub"
+      description: "Default start place with live route board."
+      badge: "Active"
+    - id: "gallery_wing"
+      label: "Gallery Wing"
+      value: "Subplace"
+      description: "UI-heavy gallery destination."
+      badge: "Ready"
+  placeTags:
+    - id: "starter"
+      label: "starter"
+      badge: "tag"
+  routeCards:
+    - id: "to_gallery"
+      label: "Travel to Gallery Wing"
+      value: "Local route"
+      description: "Uses TravelService.BeginLocalTravel + CompleteLocalTravel."
+      badge: "Travel"
+    - id: "to_control"
+      label: "Travel to Control Room"
+      value: "Local route"
+      description: "Validates multi-place manifest flow."
+      badge: "Travel"
+  publishedSummary: "Published teleport preview pending configuration."
+layout:
+  x: 450
+  y: 20
+  width: 380
+  height: 500
+  padding: 14
+  spacing: 10
+components:
+  - id: "console_root"
+    kind: "Panel"
+    title: "Portal Plaza Console"
+    layout:
+      flow: "vertical"
+      spacing: 10
+      padding: 12
+    children:
+      - "travel_status"
+      - "published_card"
+      - "place_tags"
+      - "route_scroll"
+      - "route_cards"
+  - id: "travel_status"
+    kind: "CurrencyBar"
+    title: "Place Flow"
+    bind: "travelStatus"
+    progressBind: "travelProgress"
+    height: 44
+  - id: "published_card"
+    kind: "Card"
+    title: "Published Teleport Preview"
+    bind: "publishedSummary"
+    height: 86
+  - id: "place_tags"
+    kind: "List"
+    title: "Current Place Tags"
+    itemsBind: "placeTags"
+    emptyText: "No active tags"
+    height: 56
+  - id: "route_scroll"
+    kind: "ScrollArea"
+    title: "Place Manifest"
+    height: 148
+    children:
+      - "route_rows"
+  - id: "route_rows"
+    kind: "QuestRow"
+    itemsBind: "routeRows"
+    emptyText: "No route rows"
+  - id: "route_cards"
+    kind: "ShopOfferCard"
+    title: "Local Route Actions"
+    itemsBind: "routeCards"
+    emptyText: "No route cards"
+    height: 162

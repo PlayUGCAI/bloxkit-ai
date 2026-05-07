@@ -1,0 +1,38 @@
+# Wally packages (no longer using external packages)
+Packages/
+ServerPackages/
+node_modules/
+
+# Build outputs
+builds/
+*.rbxl
+*.rbxlx
+
+# Rokit binaries
+.rokit/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*.backup
+*.disabled
+
+# Local generated/runtime outputs
+toolkit-v2/**/generated-project/builds/
+toolkit-v2/examples/*/generated-project/
+toolkit-v2/examples/*/reports/
+toolkit-v2/**/reports/tmp/
+toolkit-v2/projects/
+.bloxkit/

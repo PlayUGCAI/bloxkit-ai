@@ -1,0 +1,4 @@
+interface:
+  display_name: Serve
+  short_description: Start live sync so Studio picks up generated and override changes.
+  default_prompt: Use /serve to start Rojo live sync for the current generated project.

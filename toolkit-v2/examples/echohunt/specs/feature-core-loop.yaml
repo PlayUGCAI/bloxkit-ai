@@ -1,0 +1,88 @@
+id: "core_loop"
+name: "Explore Loot Hide Escape"
+summary: "Players queue in the hub, enter Day 1, loot the factory, hide from the Clicker, collect keys, open the exit, and reach the safe room."
+systems:
+  - place_management
+  - zones
+  - player_lifecycle
+  - teleportation
+  - inventory
+  - proximity
+serverModules:
+  - PlayerLifecycleService
+  - QueueService
+  - DayProgressionService
+  - LootService
+  - HidingService
+  - EscapeService
+clientModules: []
+sharedModules:
+  - DayConfig
+  - EchohuntPlayflowDriver
+  - LootConfig
+  - EscapeConfig
+remotes:
+  - name: "QueueStateChanged"
+    type: "RemoteEvent"
+    owner: "server"
+    authority: "server"
+  - name: "RoundStateChanged"
+    type: "RemoteEvent"
+    owner: "server"
+    authority: "server"
+  - name: "InventoryUpdated"
+    type: "RemoteEvent"
+    owner: "server"
+    authority: "server"
+runtimeFlows:
+  - "hub_queue_to_day1"
+  - "collect_keys_and_open_exit"
+  - "escape_to_safe_room"
+playflowImplementations:
+  - id: "hub_queue_to_day1"
+    driverModule: "EchohuntPlayflowDriver"
+    driverFunction: "QueueForDayOne"
+    notes: "Run in Play mode, then confirm the HUD reaches Day1 or use WaitForDayOne."
+    preconditions:
+      - "Begin in the lobby with at least one controllable player character."
+    postconditions:
+      - "The player transitions from Lobby to Day1."
+      - "The HUD or returned state shows Day1 instead of Lobby."
+    failureHints:
+      - "If QueueStand cannot be used, verify the player is near Workspace.EchohuntGenerated.Interactables.QueueStand."
+  - id: "collect_keys_and_open_exit"
+    driverModule: "EchohuntPlayflowDriver"
+    driverFunction: "RunEscapeLoop"
+    notes: "Full key collection and exit flow with timeline snapshots."
+    preconditions:
+      - "Day1 must be reachable from the lobby queue."
+      - "Three key spawns and the exit door must exist."
+    postconditions:
+      - "The returned timeline reaches after_keys and after_exit."
+      - "The player enters SafeRoom before returning to Lobby."
+    uiAssertions:
+      - screen: "EchohuntHUD"
+        components:
+          - "key_counter"
+          - "round_status"
+        expectTexts:
+          - "Keys:"
+          - "SafeRoom"
+    failureHints:
+      - "If key count does not change, inspect LootService and confirm Key_1..Key_3 are active."
+      - "If the exit does not open, verify the exit prompt is still enabled after key collection."
+  - id: "escape_to_safe_room"
+    driverModule: "EchohuntPlayflowDriver"
+    driverFunction: "RunEscapeLoop"
+    notes: "Ends in SafeRoom and returns lobby reset snapshots."
+    postconditions:
+      - "The returned timeline reaches after_reset."
+      - "After reset, the HUD returns to a clean lobby state."
+    persistenceAssertions:
+      - "If a datastore-backed mode is active later, safe room completion should increment long-term run statistics."
+acceptanceCriteria:
+  - "Players can queue from the hub and enter Day 1."
+  - "Players spawn back into the correct area for the current round state."
+  - "Keys can be collected and counted."
+  - "The exit only opens after the required keys are gathered."
+  - "At least one player can reach the safe room and end the run."

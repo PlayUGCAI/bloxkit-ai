@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "scripts": {
+    "setup": "node ../../scripts/project-workspace.mjs setup",
+    "build": "node ../../scripts/project-workspace.mjs build",
+    "serve": "node ../../scripts/project-workspace.mjs serve",
+    "doctor": "node ../../scripts/project-workspace.mjs doctor",
+    "test": "node ../../scripts/project-workspace.mjs test",
+    "runtime": "node ../../scripts/project-workspace.mjs runtime",
+    "persistence-proof": "node ../../scripts/project-workspace.mjs persistence",
+    "travel-proof": "node ../../scripts/project-workspace.mjs travel",
+    "feature": "node ../../scripts/project-workspace.mjs feature",
+    "place": "node ../../scripts/project-workspace.mjs place",
+    "ui": "node ../../scripts/project-workspace.mjs ui",
+    "fix-myself": "node ../../scripts/fix-myself.mjs"
+  }
+}

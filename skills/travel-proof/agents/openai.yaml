@@ -1,0 +1,5 @@
+interface:
+  display_name: Travel Proof
+  short_description: Prepare the multi-place travel validation reports and build artifacts.
+  default_prompt: Use /travel-proof to generate the travel proof runbook and JSON
+    artifact for the current project.

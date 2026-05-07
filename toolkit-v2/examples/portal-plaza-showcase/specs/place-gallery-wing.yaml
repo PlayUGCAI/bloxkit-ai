@@ -1,0 +1,18 @@
+id: gallery_wing
+name: Gallery Wing
+role: subplace
+travelLabel: Gallery Wing
+publishedTravelEnabled: false
+localTravelEnabled: true
+arrivalContextDefaults:
+  source: generated_add_place
+tags:
+  - gallery
+  - exhibit
+serverSystems:
+  - place_management
+  - zones
+clientSystems: []
+teleportTargets:
+  - hub
+  - control_room

@@ -1,0 +1,64 @@
+id: "clicker_ai"
+name: "Clicker AI and Noise Loop"
+summary: "A blind monster patrols, reacts to noise, screams to detect line of sight, and chases players."
+systems:
+  - npc_ai
+  - proximity
+  - audio
+serverModules:
+  - ClickerService
+  - NoiseService
+  - DetectionService
+clientModules: []
+sharedModules:
+  - ClickerConfig
+  - NoiseConfig
+remotes:
+  - name: "ClickerStateChanged"
+    type: "RemoteEvent"
+    owner: "server"
+    authority: "server"
+  - name: "NoisePing"
+    type: "RemoteEvent"
+    owner: "server"
+    authority: "server"
+runtimeFlows:
+  - "noise_investigation"
+  - "echolocation_detection"
+  - "chase_and_hide"
+playflowImplementations:
+  - id: "chase_and_hide"
+    driverModule: "EchohuntPlayflowDriver"
+    driverFunction: "RunHideLoop"
+    notes: "Moves into the locker, waits through a hidden window, then exits."
+    preconditions:
+      - "A locker must exist in Workspace.EchohuntGenerated.Interactables."
+    postconditions:
+      - "The returned timeline includes before_hide, after_hide, while_hidden, and after_unhide."
+      - "The player survives the hidden wait window."
+    uiAssertions:
+      - screen: "EchohuntHUD"
+        components:
+          - "threat_indicator"
+    failureHints:
+      - "If the player dies while hidden, inspect locker occupancy and Clicker detection blockers."
+  - id: "noise_investigation"
+    driverModule: "EchohuntPlayflowDriver"
+    driverFunction: "RunHideLoop"
+    notes: "Current closest reusable flow for hide/noise verification."
+    postconditions:
+      - "Threat feedback changes during investigation or chase windows."
+  - id: "echolocation_detection"
+    driverModule: "EchohuntPlayflowDriver"
+    driverFunction: "RunDeathRespawnLoop"
+    notes: "Current closest reusable flow for damage, scream/chase, death, and respawn."
+    postconditions:
+      - "The returned timeline includes after_damage, after_death, and after_respawn."
+      - "The player respawns at a valid Day1 spawn."
+    failureHints:
+      - "If respawn never happens, inspect PlayerLifecycleService and Humanoid death handling."
+acceptanceCriteria:
+  - "The Clicker patrols without needing player line of sight."
+  - "Noise sources trigger investigations."
+  - "Players hidden behind valid blockers or inside lockers survive screams."
+  - "The Clicker can transition between patrol, investigate, scream, chase, and return."

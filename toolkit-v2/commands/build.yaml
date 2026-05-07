@@ -1,0 +1,23 @@
+schemaVersion: "1.0"
+name: /build
+purpose: Regenerate the current project and produce a fresh Studio .rbxl build.
+scope: project-root
+arguments: []
+examples:
+  - command: /build
+    description: Rebuild the current project from specs.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: project-workspace
+  target: build
+docs:
+  summary: Rebuild the current project from specs and produce the latest .rbxl.
+  whatItDoes:
+    - Regenerates the project safely.
+    - Builds the Roblox place file.

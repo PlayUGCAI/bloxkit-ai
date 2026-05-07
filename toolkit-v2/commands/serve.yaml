@@ -1,0 +1,25 @@
+schemaVersion: "1.0"
+name: /serve
+purpose: Start Rojo live sync for the current generated project.
+scope: project-root
+arguments: []
+examples:
+  - command: /serve
+    description: Start Rojo from the current project.
+prerequisites:
+  - Run this from a Bloxkit project root.
+manualSteps:
+  - Connect the Rojo plugin in Roblox Studio.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: project-workspace
+  target: serve
+docs:
+  summary: Start live sync so Studio picks up generated and override changes.
+  whatItDoes:
+    - Ensures the generated project exists.
+    - Starts Rojo serve for the current place.

@@ -1,0 +1,5 @@
+interface:
+  display_name: Persistence Proof
+  short_description: Prepare the persistence validation reports and build artifacts.
+  default_prompt: Use /persistence-proof to generate the datastore-backed
+    persistence proof runbook for the current project.

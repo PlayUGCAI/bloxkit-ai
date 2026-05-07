@@ -1,0 +1,71 @@
+id: "progression"
+name: "Bots Crates Rebirth Quests Dailies"
+summary: "Players open crates for helper bots, complete tasks, claim daily rewards, earn batteries, and rebirth for permanent gains."
+systems:
+  - data_persistence
+  - leaderboards
+  - inventory
+  - equipment
+  - teleportation
+  - audio
+serverModules:
+  - ScrapSimulatorService
+clientModules: []
+sharedModules:
+  - ScrapSimulatorPlayflowDriver
+  - ScrapSimulatorConfig
+  - SimulatorProfile
+remotes:
+  - name: "OpenCrateRequested"
+    type: "RemoteEvent"
+    owner: "client"
+    authority: "server"
+  - name: "DailyRewardRequested"
+    type: "RemoteEvent"
+    owner: "client"
+    authority: "server"
+  - name: "RebirthRequested"
+    type: "RemoteEvent"
+    owner: "client"
+    authority: "server"
+  - name: "PermanentUpgradeRequested"
+    type: "RemoteEvent"
+    owner: "client"
+    authority: "server"
+  - name: "DevPresetRequested"
+    type: "RemoteEvent"
+    owner: "client"
+    authority: "server"
+runtimeFlows:
+  - "open_crate"
+  - "claim_daily_reward"
+  - "rebirth_reset"
+playflowImplementations:
+  - id: "open_crate"
+    driverModule: "ScrapSimulatorPlayflowDriver"
+    driverFunction: "RunOpenCrateLoop"
+    preconditions:
+      - "Use the dev preset if needed so crate opening is affordable."
+    postconditions:
+      - "At least one bot reward is added or reflected in the HUD after opening a crate."
+  - id: "claim_daily_reward"
+    driverModule: "ScrapSimulatorPlayflowDriver"
+    driverFunction: "RunDailyRewardLoop"
+    postconditions:
+      - "The daily reward state changes after a successful claim."
+    persistenceAssertions:
+      - "In a datastore-backed environment, the daily reward lockout should remain after stop and rejoin."
+  - id: "rebirth_reset"
+    driverModule: "ScrapSimulatorPlayflowDriver"
+    driverFunction: "RunRebirthLoop"
+    postconditions:
+      - "Rebirth count increases and short-term simulator progress resets."
+    persistenceAssertions:
+      - "In a datastore-backed environment, rebirth count should survive stop and rejoin."
+    failureHints:
+      - "If rebirth_text does not change, verify the rebirth threshold and DevPresetRequested logic."
+acceptanceCriteria:
+  - "Crates grant helper bots with rarity-weighted rewards."
+  - "Battery rewards, task progress, and daily rewards persist safely."
+  - "Rebirth resets the correct short-term progress while keeping permanent progress."
+  - "Leaderstats reflect the player's current long-term simulator progress."

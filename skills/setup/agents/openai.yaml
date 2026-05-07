@@ -1,0 +1,5 @@
+interface:
+  display_name: Setup
+  short_description: Rebuild and validate the current project so it is ready for Studio.
+  default_prompt: Use /setup to bootstrap or repair the current project and leave
+    it ready for Studio and MCP work.

@@ -1,0 +1,5 @@
+interface:
+  display_name: Ui Preview
+  short_description: Render a fast static preview artifact for the current RobloxUI screen.
+  default_prompt: Use /ui-preview to render a fast static preview artifact for the
+    current RobloxUI screen without opening Play mode.

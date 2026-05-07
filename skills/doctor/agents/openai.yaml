@@ -1,0 +1,5 @@
+interface:
+  display_name: Doctor
+  short_description: Audit the current project and write the doctor report.
+  default_prompt: Use /doctor to audit the current project for config drift,
+    missing files, and validation risks.

@@ -1,0 +1,6 @@
+interface:
+  display_name: Adopt Project
+  short_description: Add a safe Bloxkit sidecar to an existing Rojo project
+    without replacing the project layout.
+  default_prompt: Use /adopt-project to add a non-destructive Bloxkit sidecar
+    workspace to an existing Rojo-first Roblox repo.

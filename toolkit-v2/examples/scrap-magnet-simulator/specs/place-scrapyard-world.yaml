@@ -1,0 +1,12 @@
+id: "scrapyard_world"
+name: "Scrapyard World"
+role: "gameplay"
+startPlace: true
+serverSystems:
+  - place_management
+  - zones
+  - teleportation
+clientSystems:
+  - ui
+  - input
+teleportTargets: []

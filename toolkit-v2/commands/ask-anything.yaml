@@ -1,0 +1,10 @@
+schemaVersion: "1.0"
+public: false
+name: /ask-anything
+purpose: Route a general request into the right Bloxkit workflow without bypassing architecture contracts.
+scope: any
+surfaces: []
+execution:
+  kind: message
+docs:
+  summary: Internal routing helper.

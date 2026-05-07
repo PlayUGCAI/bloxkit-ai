@@ -1,0 +1,6 @@
+interface:
+  display_name: Setup New Game
+  short_description: Create a standalone game repo and complete the full
+    onboarding flow in one command.
+  default_prompt: Use /setup-new-game to create and fully bootstrap a brand-new
+    Bloxkit project from the repo root.

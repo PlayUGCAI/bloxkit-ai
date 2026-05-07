@@ -1,0 +1,6 @@
+interface:
+  display_name: Ui Add Hud
+  short_description: Add the built-in RobloxUI HUD prefab and immediately generate
+    preview artifacts.
+  default_prompt: Use /ui-add-hud to add the built-in RobloxUI HUD prefab to the
+    current project and generate a preview.

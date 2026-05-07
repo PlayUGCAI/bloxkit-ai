@@ -1,0 +1,30 @@
+schemaVersion: "1.0"
+name: /upgrade-project
+purpose: Upgrade a standalone or adopted Bloxkit game repo to a newer toolkit snapshot.
+scope: repo-root
+arguments:
+  - name: --source-repo ../bloxkit-ai
+    description: Optional path to the source Bloxkit repo to upgrade from.
+examples:
+  - command: /upgrade-project
+    description: Upgrade the current repo using an auto-detected local Bloxkit source repo.
+  - command: /upgrade-project --source-repo ../bloxkit-ai
+    description: Upgrade using an explicit engine repo path.
+prerequisites:
+  - Run this from a repo that already has .bloxkit/manifest.json.
+  - Ensure you have the current bloxkit-ai repo available locally.
+manualSteps:
+  - Review reports/upgrade-plan.md.
+  - Review reports/upgrade-diff-summary.md.
+  - Re-run /setup, /test, and /runtime after the upgrade.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: repo-script
+  target: upgrade-project.mjs
+  passthrough: true
+docs:
+  summary: Refresh a game repo to a newer Bloxkit snapshot and write upgrade reports before gameplay validation.

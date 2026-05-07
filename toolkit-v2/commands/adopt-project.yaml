@@ -1,0 +1,32 @@
+schemaVersion: "1.0"
+name: /adopt-project
+purpose: Add a non-destructive Bloxkit sidecar workspace to an existing Rojo-first Roblox repo.
+scope: repo-root
+arguments:
+  - name: "\"Project Name\""
+    description: Optional explicit display name for the adopted Bloxkit sidecar.
+  - name: --repo-root ../existing-game
+    description: Path to the existing repo that should receive the Bloxkit sidecar.
+  - name: --slug adopted-project
+    description: Override the generated sidecar slug.
+examples:
+  - command: /adopt-project "Factory Ops" --repo-root ../factory-ops
+    description: Add a Bloxkit sidecar to an existing repo from the engine repo root.
+prerequisites:
+  - Open the existing Rojo-first Roblox repo root in Codex or Claude Code.
+  - Ensure Node, npm, git, and Rojo are installed.
+manualSteps:
+  - After adoption, open the target repo and run /doctor from that repo root.
+  - Then run /runtime from that repo root.
+  - Open the sidecar generated .rbxl in Studio when you are ready to validate.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: repo-script
+  target: adopt-project.mjs
+  passthrough: true
+docs:
+  summary: Add a safe Bloxkit sidecar to an existing Rojo project without replacing the project layout.

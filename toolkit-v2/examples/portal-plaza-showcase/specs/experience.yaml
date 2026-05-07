@@ -1,0 +1,46 @@
+schemaVersion: "1.0"
+projectName: Portal Plaza Showcase
+slug: portal-plaza-showcase
+defaultPlace: hub
+places:
+  - place-hub.yaml
+  - place-gallery-wing.yaml
+  - place-control-room.yaml
+systems:
+  - place_management
+  - ui
+  - player_lifecycle
+  - data_persistence
+  - inventory
+  - equipment
+  - leaderboards
+  - input
+  - audio
+  - proximity
+  - zones
+  - teleportation
+  - profiling
+featureFiles:
+  - feature-starter-world.yaml
+  - feature-welcome-hud.yaml
+  - feature-travel-showcase.yaml
+uiThemeFiles:
+  - ui-theme/default-dark.yaml
+uiComponentMapFiles:
+  - ui-component-map/default.yaml
+uiScreenFiles:
+  - ui-screen/welcome-hud.yaml
+  - ui-screen/travel-console.yaml
+testing:
+  testSuites:
+    - contract
+    - studio_run_smoke
+  requiredInstancePaths:
+    - Workspace.PortalPlazaWorld
+    - Workspace.PortalPlazaWorld.PlazaBase
+    - Workspace.PortalPlazaWorld.Portals
+    - Workspace.PortalPlazaWorld.StatusBoard
+mcp:
+  mode: required-discovery-and-runtime
+rojo:
+  servePort: 35145

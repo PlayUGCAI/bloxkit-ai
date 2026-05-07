@@ -1,0 +1,8 @@
+{
+  "id": "studio-rust-mcp-server-readme",
+  "kind": "raw-text",
+  "url": "https://raw.githubusercontent.com/Roblox/studio-rust-mcp-server/main/README.md",
+  "fetchedAt": "2026-03-13T17:10:40.293Z",
+  "importantNote": "Legacy reference implementation is no longer the primary Roblox MCP path.",
+  "excerpt": "> [!IMPORTANT]\n> This MCP Server is no longer being actively updated. We've shifted engineering efforts to the [built-in MCP Server that ships directly with Roblox Studio](https://create.roblox.com/docs/studio/mcp), which we recommend as the primary way to connect external AI tools to Studio going forward.\n> \n> This repository will remain available as a reference implementation. We're also working towards open-sourcing the built-in MCP Server and other mechanisms to contribute to Assistant in the future — stay tuned.\n\n\n# Quick Setup\n1. Download and Run the server: [Windows](https://github.com/Roblox/studio-rust-mcp-server/releases/latest/download/rbx-studio-mcp.exe) or [macOS](https://github.com/Roblox/studio-rust-mcp-server/releases/latest/download/macOS-rbx-studio-mcp.zip)\n2. Restart AI Client (Claude, Cursor, etc) and Roblox Studio\n3. Done!\n\n# Roblox Studio MCP Server\n\nThis repository contains a reference implementation of the Model Context Protocol (MCP) that enables\ncommunication between Roblox Studio via a plugin and [Claude Desktop](https://claude.ai/download) or [Cursor](https://www.cursor.com/).\nIt consists of the following Rust-based components, which communicate through "
+}

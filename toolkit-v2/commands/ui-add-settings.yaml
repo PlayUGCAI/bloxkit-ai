@@ -1,0 +1,22 @@
+schemaVersion: "1.0"
+name: /ui-add-settings
+purpose: Add the built-in RobloxUI settings prefab to the current project and generate a preview.
+scope: project-root
+arguments:
+  - name: --theme simulator
+    description: Optional theme profile. Supported profiles are simulator, tycoon, rpg, fighting, obby, and horror.
+examples:
+  - command: /ui-add-settings
+    description: Add the default settings prefab.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: ui-cli
+  target: add-settings
+docs:
+  summary: Add the built-in RobloxUI settings prefab and immediately generate preview artifacts.

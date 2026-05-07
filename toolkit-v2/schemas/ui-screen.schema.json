@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Bloxkit UI Screen Spec",
+  "type": "object",
+  "required": ["id", "name", "source", "components"],
+  "properties": {
+    "version": { "type": "string" },
+    "id": { "type": "string", "minLength": 1 },
+    "featureId": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "themeRef": { "type": "string", "minLength": 1 },
+    "autoRender": { "type": "boolean" },
+    "defaultVisible": { "type": "boolean" },
+    "visibilityStatePath": { "type": "string", "minLength": 1 },
+    "safeArea": { "type": "boolean" },
+    "responsiveProfile": { "type": "string", "minLength": 1 },
+    "stateRemote": { "type": "string", "minLength": 1 },
+    "initialState": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "padding": { "type": "number" },
+        "spacing": { "type": "number" },
+        "anchorX": { "type": "number" },
+        "anchorY": { "type": "number" },
+        "sizeMode": { "type": "string", "enum": ["offset", "scale", "mixed"] },
+        "position": {
+          "type": "object",
+          "properties": {
+            "xScale": { "type": "number" },
+            "xOffset": { "type": "number" },
+            "yScale": { "type": "number" },
+            "yOffset": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "xScale": { "type": "number" },
+            "xOffset": { "type": "number" },
+            "yScale": { "type": "number" },
+            "yOffset": { "type": "number" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "surfaceToken": { "type": "string" },
+        "textToken": { "type": "string" },
+        "accentToken": { "type": "string" },
+        "radiusToken": { "type": "string" },
+        "paddingToken": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "source": {
+      "type": "string",
+      "enum": ["prefab", "external_spec", "mixed"]
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "designHash": { "type": "string" },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["event", "action"],
+        "properties": {
+          "event": { "type": "string" },
+          "action": { "type": "string" },
+          "target": { "type": "string" },
+          "value": {},
+          "remote": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "modelRef": { "type": "string" },
+          "imageRef": { "type": "string" },
+          "placeholderText": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["event", "action"],
+        "properties": {
+          "event": { "type": "string" },
+          "action": { "type": "string" },
+          "target": { "type": "string" },
+          "payload": {}
+        },
+        "additionalProperties": true
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ScreenRoot",
+              "Panel",
+              "PanelHeader",
+              "Modal",
+              "TopBar",
+              "SectionHeader",
+              "IconBadge",
+              "PillBadge",
+              "Text",
+              "Button",
+              "IconButton",
+              "Image",
+              "ProgressBar",
+              "Tabs",
+              "ScrollArea",
+              "List",
+              "Grid",
+              "ItemSlot",
+              "Tooltip",
+              "Card",
+              "Badge",
+              "CardGrid",
+              "InventoryItemCard",
+              "EmptyItemSlot",
+              "DetailHeroCard",
+              "StatCard",
+              "ActionButtonRow",
+              "ActionButtonStack",
+              "Toast",
+              "Dialog",
+              "InventoryGrid",
+              "ShopOfferCard",
+              "QuestRow",
+              "CurrencyBar"
+            ]
+          },
+          "parent": { "type": "string" },
+          "children": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "title": { "type": "string" },
+          "text": { "type": "string" },
+          "bind": { "type": "string" },
+          "titleBind": { "type": "string" },
+          "selectedBind": { "type": "string" },
+          "progressBind": { "type": "string" },
+          "itemsBind": { "type": "string" },
+          "format": { "type": "string" },
+          "weight": { "type": "string", "enum": ["regular", "bold"] },
+          "size": { "type": "number" },
+          "height": { "type": "number" },
+          "width": { "type": "number" },
+          "wrap": { "type": "boolean" },
+          "hideWhenEmpty": { "type": "boolean" },
+          "progress": { "type": "number" },
+          "items": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "label": { "type": "string" },
+                    "title": { "type": "string" },
+                    "text": { "type": "string" },
+                    "value": {},
+                    "description": { "type": "string" },
+                    "badge": { "type": "string" },
+                    "selected": { "type": "boolean" }
+                  },
+                  "additionalProperties": true
+                }
+              ]
+            }
+          },
+          "emptyText": { "type": "string" },
+          "layout": {
+            "type": "object",
+            "properties": {
+              "flow": { "type": "string", "enum": ["vertical", "horizontal", "grid", "none"] },
+              "spacing": { "type": "number" },
+              "padding": { "type": "number" },
+              "columns": { "type": "integer", "minimum": 1 },
+              "cellWidth": { "type": "number" },
+              "cellHeight": { "type": "number" }
+            },
+            "additionalProperties": true
+          },
+          "style": {
+            "type": "object",
+            "properties": {
+              "surfaceToken": { "type": "string" },
+              "textToken": { "type": "string" },
+              "accentToken": { "type": "string" },
+              "radiusToken": { "type": "string" },
+              "paddingToken": { "type": "string" }
+            },
+            "additionalProperties": true
+          },
+          "props": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

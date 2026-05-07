@@ -1,0 +1,47 @@
+schemaVersion: "1.0"
+name: /new-game
+aliases:
+  - /setup-new-game
+purpose: Create and fully bootstrap a brand-new Bloxkit project from the repo root.
+scope: repo-root
+arguments:
+  - name: "\"My First Game\""
+    required: true
+    description: Quoted game name for the new project.
+  - name: --slug my-first-game
+    description: Override the generated slug.
+  - name: --output-root ../studio-games
+    description: Write the new standalone repo to a different parent directory.
+  - name: --template starter
+    description: Choose a bootstrap template variant.
+  - name: --skip-git-init
+    description: Do not initialize a git repo in the new standalone project.
+examples:
+  - command: /new-game "My First Game"
+    description: Create and fully bootstrap a new standalone game repo next to bloxkit-ai.
+  - command: /setup-new-game "Factory Tycoon" --slug factory-tycoon --output-root ../studio-games
+    description: Use the backward-compatible alias with an explicit slug and output root.
+prerequisites:
+  - Open the bloxkit-ai repo root in Codex or Claude Code.
+  - Ensure Node, npm, and Rojo are installed.
+manualSteps:
+  - Open the generated .rbxl in Roblox Studio.
+  - Press Play once.
+  - Connect Rojo.
+  - Connect Roblox_Studio MCP in your agent client.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: repo-script
+  target: setup-new-game.mjs
+  passthrough: true
+docs:
+  summary: Create a standalone game repo and complete the full onboarding flow in one command.
+  whatItDoes:
+    - Verifies the repo-root toolchain.
+    - Installs repo dependencies and the Rojo plugin unless skipped.
+    - Scaffolds a standalone sibling repo with its own toolkit snapshot and project setup.
+    - Prints the Studio and MCP handoff steps.

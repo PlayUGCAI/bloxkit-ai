@@ -1,0 +1,54 @@
+{
+  "updatedAt": "2026-03-13T17:10:40.294Z",
+  "sources": [
+    {
+      "id": "studio-mcp",
+      "file": "snapshots/studio-mcp.json",
+      "url": "https://create.roblox.com/docs/studio/mcp",
+      "kind": "doc",
+      "fetchedAt": "2026-03-13T17:10:34.573Z"
+    },
+    {
+      "id": "studiotestservice",
+      "file": "snapshots/studiotestservice.json",
+      "url": "https://create.roblox.com/docs/reference/engine/classes/StudioTestService",
+      "kind": "api-reference",
+      "fetchedAt": "2026-03-13T17:10:35.947Z"
+    },
+    {
+      "id": "input-action-system",
+      "file": "snapshots/input-action-system.json",
+      "url": "https://create.roblox.com/docs/input/input-action-system",
+      "kind": "doc",
+      "fetchedAt": "2026-03-13T17:10:36.997Z"
+    },
+    {
+      "id": "ui-styling",
+      "file": "snapshots/ui-styling.json",
+      "url": "https://create.roblox.com/docs/ui/styling",
+      "kind": "doc",
+      "fetchedAt": "2026-03-13T17:10:37.818Z"
+    },
+    {
+      "id": "creator-store-queries",
+      "file": "snapshots/creator-store-queries.json",
+      "url": "https://create.roblox.com/docs/projects/assets/api",
+      "kind": "doc",
+      "fetchedAt": "2026-03-13T17:10:38.722Z"
+    },
+    {
+      "id": "reflectionservice",
+      "file": "snapshots/reflectionservice.json",
+      "url": "https://create.roblox.com/docs/reference/engine/classes/ReflectionService",
+      "kind": "api-reference",
+      "fetchedAt": "2026-03-13T17:10:40.055Z"
+    },
+    {
+      "id": "studio-rust-mcp-server-readme",
+      "file": "snapshots/studio-rust-mcp-server-readme.json",
+      "url": "https://raw.githubusercontent.com/Roblox/studio-rust-mcp-server/main/README.md",
+      "kind": "raw-text",
+      "fetchedAt": "2026-03-13T17:10:40.293Z"
+    }
+  ]
+}

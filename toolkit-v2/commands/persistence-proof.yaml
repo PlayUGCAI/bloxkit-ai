@@ -1,0 +1,27 @@
+schemaVersion: "1.0"
+name: /persistence-proof
+purpose: Generate the datastore-backed persistence proof runbook for the current project.
+scope: project-root
+arguments: []
+examples:
+  - command: /persistence-proof
+    description: Build the current project and write the persistence proof reports.
+prerequisites:
+  - Run this from a Bloxkit project root.
+manualSteps:
+  - Open the built .rbxl in Studio.
+  - Follow the persistence proof runbook.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: project-workspace
+  target: persistence
+docs:
+  summary: Prepare the persistence validation reports and build artifacts.
+  whatItDoes:
+    - Runs doctor checks.
+    - Builds the project.
+    - Writes the persistence proof report and JSON artifact.

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Bloxkit Asset Spec",
+  "type": "object",
+  "required": ["id", "label", "source", "kind", "permissionStatus"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "label": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "string",
+      "enum": ["placeholder", "creator_store", "manual"]
+    },
+    "kind": { "type": "string", "minLength": 1 },
+    "assetId": { "type": "string" },
+    "fallbackId": { "type": "string" },
+    "fallbackLabel": { "type": "string" },
+    "usageNotes": { "type": "string" },
+    "verifiedAt": { "type": "string" },
+    "verifiedBy": { "type": "string" },
+    "channel": { "type": "string" },
+    "approvalSource": {
+      "type": "string",
+      "enum": ["manual_review", "creator_store", "toolbox", "internal_library", "placeholder", "unknown"]
+    },
+    "license": { "type": "string" },
+    "reviewStatus": {
+      "type": "string",
+      "enum": ["pending", "approved", "rejected", "placeholder"]
+    },
+    "reviewNotes": { "type": "string" },
+    "fallbackRequired": { "type": "boolean" },
+    "usagePolicy": {
+      "type": "string",
+      "enum": ["runtime_required", "runtime_optional", "editor_only", "placeholder_only"]
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "permissionStatus": {
+      "type": "string",
+      "enum": ["unknown", "approved", "blocked", "placeholder"]
+    }
+  },
+  "additionalProperties": false
+}

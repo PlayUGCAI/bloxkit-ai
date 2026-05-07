@@ -1,0 +1,79 @@
+id: "core_loop"
+name: "Magnet Collect Sell Upgrade"
+summary: "Players pulse a magnet to collect scrap, fill inventory, sell for cash, buy upgrades, and unlock new scrapyard zones."
+systems:
+  - place_management
+  - player_lifecycle
+  - proximity
+  - input
+  - audio
+  - zones
+serverModules:
+  - ScrapSimulatorService
+clientModules:
+  - MagnetInputController
+sharedModules:
+  - ScrapSimulatorPlayflowDriver
+  - ScrapSimulatorConfig
+  - SimulatorProfile
+remotes:
+  - name: "MagnetPulseRequested"
+    type: "RemoteEvent"
+    owner: "client"
+    authority: "server"
+  - name: "SellRequested"
+    type: "RemoteEvent"
+    owner: "client"
+    authority: "server"
+  - name: "UpgradeRequested"
+    type: "RemoteEvent"
+    owner: "client"
+    authority: "server"
+  - name: "NextZoneRequested"
+    type: "RemoteEvent"
+    owner: "client"
+    authority: "server"
+runtimeFlows:
+  - "collect_scrap"
+  - "sell_scrap"
+  - "buy_upgrade"
+  - "unlock_zone"
+playflowImplementations:
+  - id: "collect_scrap"
+    driverModule: "ScrapSimulatorPlayflowDriver"
+    driverFunction: "RunCollectScrapLoop"
+    preconditions:
+      - "The simulator HUD is visible and the player has access to a scrap node in the current zone."
+    postconditions:
+      - "The returned timeline includes before_collect and after_collect."
+      - "Inventory increases after magnet pulses."
+    uiAssertions:
+      - screen: "ScrapSimulatorHUD"
+        components:
+          - "inventory_text"
+          - "objective_text"
+        expectTexts:
+          - "Inventory:"
+  - id: "sell_scrap"
+    driverModule: "ScrapSimulatorPlayflowDriver"
+    driverFunction: "RunSellLoop"
+    postconditions:
+      - "Inventory resets to 0 after selling."
+      - "Cash increases after selling collected scrap."
+  - id: "buy_upgrade"
+    driverModule: "ScrapSimulatorPlayflowDriver"
+    driverFunction: "RunUpgradeLoop"
+    postconditions:
+      - "The simulator remains stable after a server-authoritative upgrade purchase."
+  - id: "unlock_zone"
+    driverModule: "ScrapSimulatorPlayflowDriver"
+    driverFunction: "RunUnlockZoneLoop"
+    postconditions:
+      - "Zone text changes to Industrial Dump."
+    failureHints:
+      - "If zone_text does not update, verify NextZoneRequested and zone unlock costs in ScrapSimulatorConfig."
+acceptanceCriteria:
+  - "Players can pulse a magnet and collect nearby scrap inside their current unlocked zone."
+  - "Inventory fills up, blocks over-collection, and can be sold for cash."
+  - "Upgrade kiosks visibly improve collection range, capacity, pull speed, and sell bonus."
+  - "New zones unlock in order and feel more valuable than the previous zone."

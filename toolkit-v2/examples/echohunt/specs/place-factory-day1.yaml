@@ -1,0 +1,26 @@
+id: "factory_day1"
+name: "Factory Day 1"
+role: "gameplay"
+startPlace: false
+travelLabel: "Day 1 Factory"
+publishedTravelEnabled: false
+localTravelEnabled: true
+arrivalContextDefaults:
+  source: "echohunt_day1"
+tags:
+  - "gameplay"
+  - "factory"
+serverSystems:
+  - npc_ai
+  - proximity
+  - inventory
+  - player_lifecycle
+  - audio
+  - zones
+clientSystems:
+  - ui
+  - input
+  - audio
+  - inventory
+teleportTargets:
+  - "hub"

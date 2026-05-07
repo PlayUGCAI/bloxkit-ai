@@ -1,0 +1,34 @@
+schemaVersion: "1.0"
+name: /new-place
+aliases:
+  - /add-place
+purpose: Add a new place spec to the current project without hand-editing manifests.
+scope: project-root
+arguments:
+  - name: "\"Day 2 Factory\""
+    required: true
+    description: Place name.
+  - name: --role gameplay
+    description: Place role.
+  - name: --teleport-targets hub
+    description: Comma-separated teleport target place ids.
+examples:
+  - command: /new-place "Day 2 Factory" --role gameplay --teleport-targets hub
+    description: Add a gameplay place linked from the hub.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: project-workspace
+  target: place
+  passthrough: true
+docs:
+  summary: Add a new place spec and wire it into the project manifest.
+  whatItDoes:
+    - Creates the new place spec.
+    - Updates the experience place list.
+    - Tells you to rebuild and validate.

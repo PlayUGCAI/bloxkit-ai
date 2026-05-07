@@ -1,0 +1,5 @@
+interface:
+  display_name: Build
+  short_description: Rebuild the current project from specs and produce the latest .rbxl.
+  default_prompt: Use /build to regenerate the current project and produce a fresh
+    Studio .rbxl build.

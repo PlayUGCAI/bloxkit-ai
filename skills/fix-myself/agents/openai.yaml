@@ -1,0 +1,6 @@
+interface:
+  display_name: Fix Myself
+  short_description: Diagnose toolchain, install, and generated-project issues,
+    then run safe repairs.
+  default_prompt: Use /fix-myself to diagnose and repair common Bloxkit setup
+    problems across macOS, Linux, and Windows.

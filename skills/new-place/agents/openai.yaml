@@ -1,0 +1,5 @@
+interface:
+  display_name: New Place
+  short_description: Add a new place spec and wire it into the project manifest.
+  default_prompt: Use /new-place to add a new place spec to the current project
+    without hand-editing manifests.

@@ -1,0 +1,47 @@
+schemaVersion: "1.0"
+projectName: "Scrap Magnet Simulator"
+slug: "scrap-magnet-simulator"
+defaultPlace: "scrapyard_world"
+places:
+  - "place-scrapyard-world.yaml"
+systems:
+  - place_management
+  - ui
+  - player_lifecycle
+  - data_persistence
+  - inventory
+  - equipment
+  - leaderboards
+  - input
+  - audio
+  - proximity
+  - zones
+  - teleportation
+  - profiling
+featureFiles:
+  - "feature-core-loop.yaml"
+  - "feature-progression.yaml"
+  - "feature-simulator-ui.yaml"
+assetFiles:
+  - "asset-pickup-sfx-placeholder.yaml"
+  - "asset-sell-sfx-placeholder.yaml"
+  - "asset-crate-sfx-placeholder.yaml"
+uiThemeFiles:
+  - "ui-theme/default-dark.yaml"
+uiComponentMapFiles:
+  - "ui-component-map/default.yaml"
+uiScreenFiles:
+  - "ui-screen/simulator-hud.yaml"
+  - "ui-screen/simulator-console.yaml"
+testing:
+  testSuites:
+    - contract
+    - studio_run_smoke
+  requiredInstancePaths:
+    - "Workspace.ScrapMagnetWorld"
+    - "Workspace.ScrapMagnetWorld.Zones"
+    - "Workspace.ScrapMagnetWorld.Stations"
+mcp:
+  mode: "required-discovery-and-runtime"
+rojo:
+  servePort: 35255

@@ -1,0 +1,27 @@
+{
+  "id": "studiotestservice",
+  "url": "https://create.roblox.com/docs/reference/engine/classes/StudioTestService",
+  "fetchedAt": "2026-03-13T17:10:35.947Z",
+  "kind": "api-reference",
+  "title": "StudioTestService",
+  "summary": "Service allowing plugins to automate and customize Test and Run mode testing.",
+  "description": "`StudioTestService` allows plugins to automate and customize Test and Run mode\ntesting. With StudioTestService, your plugins can launch tests that jump\nstraight to a specific part of your game, or run complex code tests\nautomatically.\n\nThe following is an example of automated unit testing:\n\n```lua\n--Plugin Script\nlocal StudioTestService = game:GetService(\"StudioTestService\")\n\nlocal testResult = StudioTestService:ExecuteRunModeAsync(\"MyTestSuite\")\nprint(\"Test finished. Result:\", testResult)\n```\n\n```lua\n--Server Script\nlocal StudioTestService = game:GetService(\"StudioTestService\")\nlocal RunService = game:GetService(\"RunService\")\n\nif not RunService:IsStudio() or not RunService:IsRunMode() then\n\treturn\nend\n\nlocal suiteName = StudioTestService:GetTestArgs()\nif suiteName then\n    local tests = getTestsArrayByName(SuiteName)\n    if tests then\n        local result = \"SUCCESS!\"\n        for name, test in tests do\n            if not pcall(test) then\n                result = name .. \" failed!\"\n                break\n            end\n        end\n        StudioTestService:EndTest(result)\n    else\n        StudioTestService:EndTest(\"Suite not found\")\n    end\nelse\n\tprint(\"Starting manual playtest\")\nend\n```",
+  "methods": [
+    {
+      "name": "StudioTestService:EndTest",
+      "description": "Ends the current Studio test session if called from the server\n`Class.DataModel`, even if the test was not started by this service.\n\nIf the test was started by\n`Class.StudioTestService:ExecutePlayModeAsync()` or\n`Class.StudioTestService:ExecuteRunModeAsync()`, the value passed here is\nreturned by that method.\n\nThis method returns immediately and ends the test session asynchronously.\nIt errors if called from any `Class.DataModel` other than that of the\nserver during a running Studio test session."
+    },
+    {
+      "name": "StudioTestService:ExecutePlayModeAsync",
+      "description": "Starts a solo **Test** session and yields until that session ends.\n\nThe `args` parameter can be retrieved using\n`Class.StudioTestService:GetTestArgs()`. Returns the value passed to\n`Class.StudioTestService:EndTest()`, or `nil` if the test ended by other\nmeans.\n\nThis method errors if a test session is already running."
+    },
+    {
+      "name": "StudioTestService:ExecuteRunModeAsync",
+      "description": "Starts a **Run** test session and yields until that session ends.\n\nThe `args` parameter can be retrieved using\n`Class.StudioTestService:GetTestArgs()`. Returns the value passed to\n`Class.StudioTestService:EndTest()`, or `nil` if the test ended by other\nmeans.\n\nThis method errors if a test session is already running."
+    },
+    {
+      "name": "StudioTestService:GetTestArgs",
+      "description": "Returns the argument passed to\n`Class.StudioTestService:ExecutePlayModeAsync()` or\n`Class.StudioTestService:ExecuteRunModeAsync()` for the current test\nsession, or `nil` if the session was not started by those methods."
+    }
+  ]
+}

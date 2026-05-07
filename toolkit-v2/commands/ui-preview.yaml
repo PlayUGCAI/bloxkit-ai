@@ -1,0 +1,24 @@
+schemaVersion: "1.0"
+name: /ui-preview
+purpose: Render a fast static preview artifact for the current RobloxUI screen without opening Play mode.
+scope: project-root
+arguments:
+  - name: Screen.Shop
+    description: Optional target screen. Defaults to the active autoRender screen or the first available ui-screen spec.
+examples:
+  - command: /ui-preview
+    description: Preview the current active screen.
+  - command: /ui-preview Screen.Shop
+    description: Preview a specific screen by name.
+prerequisites:
+  - Run this from a Bloxkit project root.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: ui-cli
+  target: preview
+docs:
+  summary: Render a fast static preview artifact for the current RobloxUI screen.

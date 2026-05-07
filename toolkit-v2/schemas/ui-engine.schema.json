@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Bloxkit RobloxUI Engine Document",
+  "type": "object",
+  "required": ["version", "meta", "tokens", "assets", "responsive", "motion", "screens"],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "meta": {
+      "type": "object",
+      "required": ["source", "defaultTheme", "previewRenderer"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "defaultTheme": { "type": "string", "minLength": 1 },
+        "previewRenderer": { "type": "string", "minLength": 1 },
+        "prefabFirst": { "type": "boolean" },
+        "legacyImportsFrozen": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "tokens": {
+      "type": "object",
+      "required": ["activeTheme", "availableThemes", "allowlistedComponents"],
+      "properties": {
+        "activeTheme": { "type": "string", "minLength": 1 },
+        "availableThemes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "allowlistedComponents": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": true
+    },
+    "assets": {
+      "type": "object",
+      "required": ["skinKit", "iconAtlases"],
+      "properties": {
+        "skinKit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "imageRef"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "type": { "type": "string", "minLength": 1 },
+              "imageRef": { "type": "string", "minLength": 1 },
+              "sliceCenter": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "iconAtlases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "imageRef"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "type": { "type": "string", "minLength": 1 },
+              "imageRef": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "responsive": {
+      "type": "object",
+      "required": ["phone", "tablet", "desktop"],
+      "properties": {
+        "phone": { "type": "object", "additionalProperties": true },
+        "tablet": { "type": "object", "additionalProperties": true },
+        "desktop": { "type": "object", "additionalProperties": true }
+      },
+      "additionalProperties": false
+    },
+    "motion": {
+      "type": "object",
+      "required": ["presets"],
+      "properties": {
+        "presets": { "type": "object", "additionalProperties": true }
+      },
+      "additionalProperties": true
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "recipe", "specPath", "previewSvgPath", "previewHtmlPath", "themeRef"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "recipe": { "type": "string", "minLength": 1 },
+          "specPath": { "type": "string", "minLength": 1 },
+          "previewSvgPath": { "type": "string", "minLength": 1 },
+          "previewHtmlPath": { "type": "string", "minLength": 1 },
+          "themeRef": { "type": "string", "minLength": 1 },
+          "themeProfile": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

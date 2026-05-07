@@ -1,0 +1,4 @@
+interface:
+  display_name: Test
+  short_description: Validate the current project and build a fresh place file.
+  default_prompt: Use /test to run the project validation pipeline and produce a fresh build.

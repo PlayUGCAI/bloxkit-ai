@@ -1,0 +1,14 @@
+id: "welcome_hud"
+name: "Welcome HUD"
+summary: "Show a simple Roblox-native HUD so the player knows the project is running and what to do next."
+systems:
+  - ui
+clientModules: []
+serverModules: []
+sharedModules: []
+remotes: []
+runtimeFlows:
+  - "welcome_hud_visible"
+acceptanceCriteria:
+  - "A welcome HUD appears when the player joins."
+  - "The HUD explains where specs and overrides live."

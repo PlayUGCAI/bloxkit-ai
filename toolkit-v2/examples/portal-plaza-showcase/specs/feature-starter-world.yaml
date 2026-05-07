@@ -1,0 +1,18 @@
+id: "starter_world"
+name: "Starter World"
+summary: "Create a clean generated world with a baseplate, spawn, and sign so Play works immediately."
+systems:
+  - place_management
+  - player_lifecycle
+serverModules:
+  - StarterWorldService
+clientModules: []
+sharedModules:
+  - StarterConfig
+remotes: []
+runtimeFlows:
+  - "spawn_into_world"
+acceptanceCriteria:
+  - "Pressing Play creates a GeneratedWorld folder in Workspace."
+  - "Players spawn on a visible spawn pad."
+  - "The world is safe to open in Studio with no startup errors."

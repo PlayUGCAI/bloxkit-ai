@@ -1,0 +1,21 @@
+id: "hub"
+name: "Portal Plaza Showcase Hub"
+role: "hub"
+startPlace: true
+travelLabel: "Portal Plaza Showcase Hub"
+publishedTravelEnabled: false
+localTravelEnabled: true
+arrivalContextDefaults:
+  source: "starter_hub"
+tags:
+  - "starter"
+  - "hub"
+serverSystems:
+  - place_management
+  - teleportation
+  - zones
+clientSystems:
+  - ui
+teleportTargets:
+  - "gallery_wing"
+  - "control_room"

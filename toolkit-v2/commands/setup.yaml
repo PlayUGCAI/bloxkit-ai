@@ -1,0 +1,28 @@
+schemaVersion: "1.0"
+name: /setup
+purpose: Bootstrap or repair the current project and leave it ready for Studio and MCP work.
+scope: project-root
+arguments: []
+examples:
+  - command: /setup
+    description: Regenerate the project, build it, and run doctor checks.
+prerequisites:
+  - Run this from a Bloxkit project root.
+manualSteps:
+  - Open the built .rbxl in Roblox Studio.
+  - Connect Rojo.
+  - Connect Roblox_Studio MCP.
+surfaces:
+  - codex
+  - claude-code
+  - claude-desktop
+  - docs
+execution:
+  kind: project-workspace
+  target: setup
+docs:
+  summary: Rebuild and validate the current project so it is ready for Studio.
+  whatItDoes:
+    - Regenerates the project.
+    - Builds the .rbxl.
+    - Runs doctor checks.
